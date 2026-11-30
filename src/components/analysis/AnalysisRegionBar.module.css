@@ -1,0 +1,232 @@
+.chart-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  padding: clamp(18px, 2vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.042), rgba(255, 255, 255, 0.008) 58%, rgba(255, 255, 255, 0.02)),
+    var(--color-bg-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.chart-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 16px;
+}
+
+.chart-card-title {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.chart-card-desc {
+  margin: 6px 0 0;
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.filter-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid rgba(217, 185, 110, 0.24);
+  border-radius: var(--radius-full);
+  background: rgba(217, 185, 110, 0.08);
+  font-size: 11.5px;
+}
+
+.filter-text {
+  color: var(--color-primary-light);
+  font-weight: 700;
+}
+
+.filter-clear {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: 15px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  transition: transform var(--dur-2) var(--ease-premium);
+}
+
+.filter-clear:hover {
+  transform: rotate(90deg);
+}
+
+.chart-content {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 300px;
+}
+
+.region-svg {
+  width: 100%;
+  height: auto;
+  max-width: 620px;
+  min-height: 200px;
+  overflow: visible;
+}
+
+.bar-group {
+  cursor: pointer;
+  transition: opacity var(--dur-2) var(--ease-premium);
+  transform-origin: center bottom;
+}
+
+.bar-group:hover .bar-rect {
+  filter: brightness(1.15);
+}
+
+.bar-group.is-dimmed {
+  opacity: 0.35;
+}
+
+.bar-group.is-active .bar-rect {
+  filter: brightness(1.2) drop-shadow(0 0 8px rgba(217, 185, 110, 0.45));
+}
+
+.bar-group.is-active .bar-label {
+  font-weight: 700;
+}
+
+.bar-rect {
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  animation: bar-grow 0.6s var(--ease-premium) forwards;
+  transition: filter var(--dur-2) var(--ease-premium);
+}
+
+.bar-group:nth-child(1) .bar-rect {
+  animation-delay: 0.2s;
+}
+
+.bar-group:nth-child(2) .bar-rect {
+  animation-delay: 0.4s;
+}
+
+.bar-group:nth-child(3) .bar-rect {
+  animation-delay: 0.6s;
+}
+
+.bar-group:nth-child(4) .bar-rect {
+  animation-delay: 0.8s;
+}
+
+.bar-group:nth-child(5) .bar-rect {
+  animation-delay: 1s;
+}
+
+.bar-highlight {
+  transition: opacity var(--dur-2) var(--ease-premium);
+  pointer-events: none;
+}
+
+.bar-label {
+  transition: fill var(--dur-2) var(--ease-premium);
+}
+
+.region-tooltip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 10px 14px;
+  min-width: 180px;
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-lg);
+  background: rgba(12, 17, 23, 0.95);
+  box-shadow: var(--shadow-lift);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+  z-index: 10;
+  animation: tooltip-fade-in var(--dur-2) var(--ease-premium);
+}
+
+.tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tooltip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.tooltip-header strong {
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tooltip-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+}
+
+.tooltip-label {
+  color: var(--color-text-muted);
+}
+
+.tooltip-value {
+  color: var(--color-primary-light);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.tooltip-hint {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  color: var(--color-text-muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+@keyframes bar-grow {
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes tooltip-fade-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -100%) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) translateY(0);
+  }
+}

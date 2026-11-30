@@ -1,0 +1,116 @@
+/* =========================================================
+   合规文本库 · 分页
+   ========================================================= */
+
+.libraryPagination {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(8px, 1.6vw, 16px);
+}
+
+.pageInfo {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.pageInfo strong {
+  color: var(--color-primary-light);
+  font-weight: 700;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.paginationBtn {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    color var(--dur-2) var(--ease-premium),
+    border-color var(--dur-2) var(--ease-premium),
+    background-color var(--dur-2) var(--ease-premium);
+}
+
+.paginationBtn svg {
+  font-size: 15px;
+}
+
+.paginationBtn:hover:not(:disabled) {
+  color: var(--color-text);
+  border-color: var(--color-border-hover);
+  background: rgba(217, 185, 110, 0.06);
+}
+
+.paginationBtn:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.paginationNumbers {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pageBtn {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--dur-2) var(--ease-premium),
+    border-color var(--dur-2) var(--ease-premium),
+    background-color var(--dur-2) var(--ease-premium);
+}
+
+.pageBtn:hover:not(.active) {
+  color: var(--color-text);
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.pageBtn.active {
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+  color: var(--color-bg);
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(217, 185, 110, 0.2);
+}
+
+.pageBtn.ellipsis {
+  cursor: default;
+  color: rgba(236, 232, 222, 0.3);
+}
+
+.pageBtn.ellipsis:hover {
+  border-color: transparent;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paginationBtn,
+  .pageBtn {
+    transition: none;
+  }
+}

@@ -1,52 +1,30 @@
-import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { create } from 'zustand'
 
-export const useNotificationStore = defineStore('notification', () => {
-  const toasts = ref([])
-  let toastId = 0
+let toastId = 0
 
-  const showToast = (message, type = 'info', duration = 3000) => {
+export const useNotificationStore = create((set, get) => ({
+  toasts: [],
+
+  showToast: (message, type = 'info', duration = 3000) => {
     const id = ++toastId
-    toasts.value.push({
-      id,
-      message,
-      type,
-      icon: type === 'success' ? '✓' : type === 'error' ? '✗' : type === 'warning' ? '⚠' : 'ℹ'
-    })
+    const icon = type === 'success' ? '✓' : type === 'error' ? '✗' : type === 'warning' ? '⚠' : 'ℹ'
+
+    set((state) => ({ toasts: [...state.toasts, { id, message, type, icon }] }))
 
     if (duration > 0) {
-      setTimeout(() => {
-        removeToast(id)
-      }, duration)
+      setTimeout(() => get().removeToast(id), duration)
     }
 
     return id
-  }
+  },
 
-  const success = (message, duration) => showToast(message, 'success', duration)
-  const error = (message, duration) => showToast(message, 'error', duration)
-  const warning = (message, duration) => showToast(message, 'warning', duration)
-  const info = (message, duration) => showToast(message, 'info', duration)
+  success: (message, duration) => get().showToast(message, 'success', duration),
+  error: (message, duration) => get().showToast(message, 'error', duration),
+  warning: (message, duration) => get().showToast(message, 'warning', duration),
+  info: (message, duration) => get().showToast(message, 'info', duration),
 
-  const removeToast = (id) => {
-    const index = toasts.value.findIndex(t => t.id === id)
-    if (index > -1) {
-      toasts.value.splice(index, 1)
-    }
-  }
+  removeToast: (id) =>
+    set((state) => ({ toasts: state.toasts.filter((toast) => toast.id !== id) })),
 
-  const clearAll = () => {
-    toasts.value = []
-  }
-
-  return {
-    toasts,
-    showToast,
-    success,
-    error,
-    warning,
-    info,
-    removeToast,
-    clearAll
-  }
-})
+  clearAll: () => set({ toasts: [] })
+}))

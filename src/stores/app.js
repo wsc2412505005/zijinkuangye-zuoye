@@ -1,82 +1,44 @@
-import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { create } from 'zustand'
 
-export const useAppStore = defineStore('app', () => {
-  const theme = ref('dark')
-  const sidebarCollapsed = ref(false)
-  const breadcrumb = ref([])
-  const currentPageTitle = ref('')
-  const isLoading = ref(false)
-  const loadingText = ref('加载中...')
+export const useAppStore = create((set) => ({
+  theme: 'dark',
+  sidebarCollapsed: false,
+  breadcrumb: [],
+  currentPageTitle: '',
+  isLoading: false,
+  loadingText: '加载中...',
 
-  const toggleTheme = () => {
-    theme.value = theme.value === 'dark' ? 'light' : 'dark'
-    document.documentElement.setAttribute('data-theme', theme.value)
-    localStorage.setItem('app-theme', theme.value)
-  }
+  toggleTheme: () =>
+    set((state) => {
+      const theme = state.theme === 'dark' ? 'light' : 'dark'
+      document.documentElement.setAttribute('data-theme', theme)
+      localStorage.setItem('app-theme', theme)
+      return { theme }
+    }),
 
-  const setTheme = (newTheme) => {
-    theme.value = newTheme
-    document.documentElement.setAttribute('data-theme', newTheme)
-    localStorage.setItem('app-theme', newTheme)
-  }
+  setTheme: (theme) => {
+    document.documentElement.setAttribute('data-theme', theme)
+    localStorage.setItem('app-theme', theme)
+    set({ theme })
+  },
 
-  const loadTheme = () => {
+  loadTheme: () => {
     const saved = localStorage.getItem('app-theme')
     if (saved) {
-      setTheme(saved)
+      document.documentElement.setAttribute('data-theme', saved)
+      set({ theme: saved })
     }
-  }
+  },
 
-  const toggleSidebar = () => {
-    sidebarCollapsed.value = !sidebarCollapsed.value
-  }
+  toggleSidebar: () => set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
+  setSidebar: (sidebarCollapsed) => set({ sidebarCollapsed }),
+  setBreadcrumb: (breadcrumb) => set({ breadcrumb }),
 
-  const setSidebar = (collapsed) => {
-    sidebarCollapsed.value = collapsed
-  }
-
-  const setBreadcrumb = (items) => {
-    breadcrumb.value = items
-  }
-
-  const setPageTitle = (title) => {
-    currentPageTitle.value = title
+  setPageTitle: (title) => {
     document.title = `${title} - 三亚紫金矿业文本分析平台`
-  }
+    set({ currentPageTitle: title })
+  },
 
-  const startLoading = (text = '加载中...') => {
-    loadingText.value = text
-    isLoading.value = true
-  }
-
-  const stopLoading = () => {
-    isLoading.value = false
-  }
-
-  const formattedBreadcrumb = computed(() => {
-    return breadcrumb.value.map((item, index) => ({
-      ...item,
-      isLast: index === breadcrumb.value.length - 1
-    }))
-  })
-
-  return {
-    theme,
-    sidebarCollapsed,
-    breadcrumb,
-    currentPageTitle,
-    isLoading,
-    loadingText,
-    formattedBreadcrumb,
-    toggleTheme,
-    setTheme,
-    loadTheme,
-    toggleSidebar,
-    setSidebar,
-    setBreadcrumb,
-    setPageTitle,
-    startLoading,
-    stopLoading
-  }
-})
+  startLoading: (loadingText = '加载中...') => set({ loadingText, isLoading: true }),
+  stopLoading: () => set({ isLoading: false })
+}))

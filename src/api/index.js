@@ -21,72 +21,66 @@ const createInstance = () => {
 
   instance.interceptors.request.use(
     (config) => {
-      const userStore = useUserStore()
-      
-      if (userStore.isLoggedIn && userStore.userInfo.token) {
-        config.headers.Authorization = `Bearer ${userStore.userInfo.token}`
+      const { isLoggedIn, userInfo } = useUserStore.getState()
+
+      if (isLoggedIn && userInfo.token) {
+        config.headers.Authorization = `Bearer ${userInfo.token}`
       }
-      
+
       const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content
       if (csrfToken) {
         config.headers['X-CSRF-Token'] = csrfToken
       }
-      
+
       const requestKey = getRequestKey(config)
       if (pendingRequests.has(requestKey)) {
         pendingRequests.get(requestKey).cancel()
       }
-      config.cancelToken = new axios.CancelToken(cancel => {
+      config.cancelToken = new axios.CancelToken((cancel) => {
         pendingRequests.set(requestKey, { cancel })
       })
-      
+
       return config
     },
-    (error) => {
-      return Promise.reject(error)
-    }
+    (error) => Promise.reject(error)
   )
 
   instance.interceptors.response.use(
     (response) => {
-      const requestKey = getRequestKey(response.config)
-      pendingRequests.delete(requestKey)
+      pendingRequests.delete(getRequestKey(response.config))
       return response.data
     },
     (error) => {
-      const requestKey = getRequestKey(error.config || {})
-      pendingRequests.delete(requestKey)
-      
+      pendingRequests.delete(getRequestKey(error.config || {}))
+
       if (axios.isCancel(error)) {
         return Promise.reject(error)
       }
-      
-      const notificationStore = useNotificationStore()
-      const userStore = useUserStore()
+
+      const notification = useNotificationStore.getState()
 
       if (error.response) {
         switch (error.response.status) {
           case 401:
-            notificationStore.error('登录已过期，请重新登录')
-            userStore.logout()
+            notification.error('登录已过期，请重新登录')
+            useUserStore.getState().logout()
             break
           case 403:
-            notificationStore.error('无权访问该资源')
+            notification.error('无权访问该资源')
             break
           case 404:
-            notificationStore.error('请求资源不存在')
+            notification.error('请求资源不存在')
             break
           case 500:
-            notificationStore.error('服务器内部错误')
+            notification.error('服务器内部错误')
             break
           default:
-            const message = error.response.data?.message || '请求失败'
-            notificationStore.error(message)
+            notification.error(error.response.data?.message || '请求失败')
         }
       } else if (error.request) {
-        notificationStore.error('网络连接失败，请检查网络')
+        notification.error('网络连接失败，请检查网络')
       } else {
-        notificationStore.error('请求配置错误')
+        notification.error('请求配置错误')
       }
 
       return Promise.reject(error)

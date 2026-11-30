@@ -1,0 +1,170 @@
+.list {
+  width: 100%;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto 84px 26px;
+  grid-template-areas: 'source body risk date ext';
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  padding: clamp(16px, 2vw, 22px) 6px;
+  border-bottom: 1px solid var(--line);
+  transition:
+    background-color var(--dur-2) var(--ease-premium),
+    border-color var(--dur-2) var(--ease-premium);
+}
+
+.rows .row:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.row:hover {
+  background: rgba(217, 185, 110, 0.035);
+}
+
+/* ---- 来源 ---- */
+.source {
+  grid-area: source;
+  align-self: start;
+  padding-top: 2px;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+}
+
+/* ---- 标题与摘要 ---- */
+.body {
+  grid-area: body;
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 6px;
+  color: var(--color-text-light);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  transition: color var(--dur-2) var(--ease-premium);
+}
+
+.row:hover .title {
+  color: var(--color-primary-light);
+}
+
+.summary {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+  line-height: 1.75;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* ---- 风险 / 日期 / 原文 ---- */
+.risk {
+  grid-area: risk;
+  justify-self: start;
+}
+
+.date {
+  grid-area: date;
+  color: rgba(236, 232, 222, 0.42);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ext {
+  z-index: 2;
+  display: grid;
+  grid-area: ext;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  transition:
+    transform var(--dur-2) var(--ease-premium),
+    border-color var(--dur-2) var(--ease-premium),
+    background-color var(--dur-2) var(--ease-premium),
+    color var(--dur-2) var(--ease-premium);
+}
+
+.ext:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-border-hover);
+  background: rgba(217, 185, 110, 0.08);
+  color: var(--color-primary);
+}
+
+/* 整行点击跳转文本库检索 */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius-md);
+}
+
+.overlay:focus-visible {
+  outline: 2px solid rgba(217, 185, 110, 0.7);
+  outline-offset: -2px;
+}
+
+/* ---- 空态 ---- */
+.emptyWrap {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'source risk'
+      'body body'
+      'date ext';
+    align-items: center;
+    row-gap: 10px;
+  }
+
+  .source {
+    align-self: center;
+    padding-top: 0;
+  }
+
+  .date {
+    text-align: left;
+  }
+
+  .ext {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 15px;
+  }
+
+  .summary {
+    -webkit-line-clamp: 2;
+  }
+}

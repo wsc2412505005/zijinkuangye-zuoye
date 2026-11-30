@@ -1,0 +1,302 @@
+/* =========================================================
+   合规文本库 · Obsidian & Champagne
+   ========================================================= */
+
+.page {
+  position: relative;
+  overflow-x: clip;
+  color: var(--color-text);
+}
+
+.hero {
+  padding-bottom: clamp(20px, 3vw, 32px);
+}
+
+.body {
+  position: relative;
+  padding-block: clamp(32px, 5vw, 56px) clamp(56px, 7vw, 96px);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 2.6vw, 36px);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2vw, 22px);
+  min-width: 0;
+}
+
+/* ---------- 结果区工具栏 ---------- */
+.resultsBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.008)),
+    var(--color-bg-card);
+  backdrop-filter: blur(18px) saturate(1.05);
+  -webkit-backdrop-filter: blur(18px) saturate(1.05);
+  box-shadow: var(--shadow-card);
+}
+
+.searchField {
+  position: relative;
+  display: flex;
+  flex: 1 1 220px;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.025);
+  transition:
+    border-color var(--dur-2) var(--ease-premium),
+    background-color var(--dur-2) var(--ease-premium),
+    box-shadow var(--dur-2) var(--ease-premium);
+}
+
+.searchField:focus-within {
+  border-color: var(--color-border-hover);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 0 0 4px rgba(217, 185, 110, 0.08);
+}
+
+.searchIcon {
+  flex: 0 0 auto;
+  color: var(--color-text-muted);
+  font-size: 16px;
+}
+
+.searchField input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.searchField input::placeholder {
+  color: rgba(236, 232, 222, 0.34);
+}
+
+.searchField input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clearSearch {
+  display: grid;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    color var(--dur-2) var(--ease-premium),
+    border-color var(--dur-2) var(--ease-premium);
+}
+
+.clearSearch svg {
+  width: 12px;
+  height: 12px;
+}
+
+.clearSearch:hover {
+  color: var(--color-primary-light);
+  border-color: var(--color-border-hover);
+}
+
+/* ---------- 移动端筛选 chips ---------- */
+.mobileFilters {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chipGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.chipLabel {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.chipRow {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.chipRow::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--dur-2) var(--ease-premium),
+    border-color var(--dur-2) var(--ease-premium),
+    background-color var(--dur-2) var(--ease-premium);
+}
+
+.chip:hover {
+  color: var(--color-text);
+  border-color: var(--color-border-hover);
+}
+
+.chipActive {
+  color: var(--color-primary-light);
+  border-color: rgba(217, 185, 110, 0.34);
+  background: rgba(217, 185, 110, 0.1);
+}
+
+.chipCount {
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  opacity: 0.62;
+}
+
+/* ---------- 卡片网格 ---------- */
+.documentList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+  align-items: start;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.documentMotionItem {
+  min-width: 0;
+}
+
+/* ---------- 渐显动效 ---------- */
+.libraryMotion {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate3d(0, 24px, 0) scale(0.99);
+  transition:
+    opacity 0.72s var(--ease-premium),
+    filter 0.72s var(--ease-premium),
+    transform 0.72s var(--ease-premium);
+  transition-delay: var(--library-delay, 0ms);
+  will-change: opacity, filter, transform;
+}
+
+.libraryMotion.isVisible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.revealDocument {
+  transform: translate3d(0, 32px, 0) scale(0.986);
+}
+
+.revealPagination {
+  --library-delay: 120ms;
+  transform: translate3d(0, 14px, 0);
+}
+
+/* ---------- 空状态 ---------- */
+.emptyState {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2xl);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.006)),
+    var(--color-bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- 锚点 ---------- */
+.anchorTarget {
+  position: relative;
+  top: -80px;
+  display: block;
+  width: 1px;
+  height: 1px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mobileFilters {
+    display: flex;
+  }
+
+  .documentList {
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .documentList {
+    grid-template-columns: 1fr;
+  }
+
+  .resultsBar {
+    padding: 8px;
+    border-radius: var(--radius-lg);
+  }
+
+  .searchField {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .libraryMotion {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  .chip,
+  .searchField,
+  .clearSearch {
+    transition: none;
+  }
+}

@@ -1,0 +1,151 @@
+.analysis-page {
+  position: relative;
+  overflow: hidden;
+  color: var(--color-text);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 5vw, 56px);
+  padding-bottom: clamp(56px, 8vw, 96px);
+}
+
+/* =========================================================
+   KPI band
+   ========================================================= */
+.kpi-band {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01) 60%),
+    var(--surface-1);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.kpi-item {
+  padding: clamp(20px, 2.2vw, 30px) clamp(18px, 2.2vw, 30px);
+  border-left: 1px solid var(--line);
+  transition: background-color var(--dur-2) var(--ease-premium);
+}
+
+.kpi-item:first-child {
+  border-left: 0;
+}
+
+.kpi-item:hover {
+  background: rgba(217, 185, 110, 0.04);
+}
+
+/* =========================================================
+   Chart groups
+   ========================================================= */
+.chart-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-group .group-head {
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(14px, 1.8vw, 22px);
+}
+
+.gauge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(14px, 1.8vw, 22px);
+}
+
+.chart-slot {
+  display: flex;
+  min-width: 0;
+}
+
+.chart-slot > * {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+}
+
+.chart-span {
+  grid-column: 1 / -1;
+}
+
+/* =========================================================
+   Motion
+   ========================================================= */
+.analysis-motion {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.62s var(--ease-premium),
+    transform 0.62s var(--ease-premium);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.analysis-motion.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 1024px) {
+  .kpi-band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpi-item:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .kpi-item:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .chart-grid,
+  .gauge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-span {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .content {
+    gap: clamp(28px, 8vw, 40px);
+  }
+
+  .kpi-band {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-item {
+    border-left: 0;
+  }
+
+  .kpi-item + .kpi-item {
+    border-top: 1px solid var(--line);
+  }
+
+  .chart-grid,
+  .gauge-grid {
+    gap: 14px;
+  }
+}

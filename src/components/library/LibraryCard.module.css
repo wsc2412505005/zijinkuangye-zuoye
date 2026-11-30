@@ -1,0 +1,380 @@
+/* =========================================================
+   合规文本卡片
+   ========================================================= */
+
+.documentCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2xl);
+  background:
+    radial-gradient(360px 160px at 0% 0%, rgba(217, 185, 110, 0.05), transparent 62%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.008)),
+    var(--color-bg-card);
+  backdrop-filter: blur(18px) saturate(1.05);
+  -webkit-backdrop-filter: blur(18px) saturate(1.05);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--dur-3) var(--ease-premium),
+    border-color var(--dur-3) var(--ease-premium),
+    box-shadow var(--dur-3) var(--ease-premium);
+}
+
+.documentCard::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(217, 185, 110, 0.34), transparent);
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-premium);
+}
+
+.documentCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-lift);
+}
+
+.documentCard:hover::before {
+  opacity: 1;
+}
+
+.isExpanded {
+  border-color: rgba(217, 185, 110, 0.28);
+  box-shadow: var(--shadow-lift);
+}
+
+.isExpanded::before {
+  opacity: 1;
+}
+
+.cardMain {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 13px;
+  padding: clamp(20px, 2.4vw, 26px);
+}
+
+/* ---------- 元信息 ---------- */
+.documentMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.typeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--tone-color, var(--color-primary));
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.typeBadge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.riskBadge {
+  font-size: 10.5px;
+}
+
+/* ---------- 标题 / 摘要 ---------- */
+.title {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 17px;
+  font-weight: 850;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  transition: color var(--dur-2) var(--ease-premium);
+}
+
+.documentCard:hover .title {
+  color: var(--color-primary-light);
+}
+
+.summary {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* ---------- 关键词 ---------- */
+.keywordBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.keywordLabel {
+  color: rgba(236, 232, 222, 0.38);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tagRow span {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: rgba(217, 185, 110, 0.05);
+  color: rgba(236, 232, 222, 0.7);
+  font-size: 11.5px;
+  line-height: 1.5;
+  transition:
+    color var(--dur-2) var(--ease-premium),
+    border-color var(--dur-2) var(--ease-premium),
+    background-color var(--dur-2) var(--ease-premium);
+}
+
+.documentCard:hover .tagRow span {
+  color: rgba(236, 232, 222, 0.86);
+  border-color: rgba(217, 185, 110, 0.2);
+  background: rgba(217, 185, 110, 0.08);
+}
+
+/* ---------- 底部 ---------- */
+.cardFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.dateLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(236, 232, 222, 0.46);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.dateLine .iconGlyph {
+  font-size: 13px;
+}
+
+.detailToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-text);
+  font-size: 12.5px;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    color var(--dur-2) var(--ease-premium),
+    border-color var(--dur-2) var(--ease-premium),
+    background-color var(--dur-2) var(--ease-premium),
+    transform var(--dur-2) var(--ease-premium);
+}
+
+.detailToggle:hover {
+  color: var(--color-primary-light);
+  border-color: var(--color-border-hover);
+  background: rgba(217, 185, 110, 0.08);
+  transform: translateY(-1px);
+}
+
+.detailToggle:active {
+  transform: translateY(0);
+}
+
+.toggleIcon {
+  font-size: 14px;
+  color: var(--color-primary);
+  transition: transform var(--dur-3) var(--ease-premium);
+}
+
+.isExpanded .toggleIcon {
+  transform: rotate(180deg);
+}
+
+/* ---------- 展开详情 ---------- */
+.detailWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--dur-3) var(--ease-premium),
+    visibility 0s linear var(--dur-3);
+}
+
+.detailOpen {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--dur-3) var(--ease-premium),
+    visibility 0s;
+}
+
+.detailInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.detailPanel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  margin: 0 clamp(20px, 2.4vw, 26px);
+  padding: 18px 0 clamp(20px, 2.4vw, 24px);
+  border-top: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity var(--dur-3) var(--ease-premium),
+    transform var(--dur-3) var(--ease-premium);
+}
+
+.detailOpen .detailPanel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.detailSection span {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.detailSection p {
+  margin: 0;
+  color: rgba(236, 232, 222, 0.72);
+  font-size: 12.5px;
+  line-height: 1.85;
+}
+
+.sourceLink {
+  display: inline-flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  transition: color var(--dur-2) var(--ease-premium);
+}
+
+.sourceLink svg {
+  font-size: 13px;
+}
+
+.sourceLink:hover {
+  color: var(--color-primary-light);
+}
+
+/* ---------- 来源色调 ---------- */
+.tonePolicy {
+  --tone-color: var(--color-primary);
+}
+
+.toneNews {
+  --tone-color: var(--color-info);
+}
+
+.toneCorporate {
+  --tone-color: var(--color-warning);
+}
+
+.toneGlobal {
+  --tone-color: var(--color-secondary);
+}
+
+.toneData {
+  --tone-color: rgba(236, 232, 222, 0.6);
+}
+
+.toneEsg {
+  --tone-color: var(--color-success);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .cardMain {
+    padding: 18px;
+  }
+
+  .detailPanel {
+    margin: 0 18px;
+    grid-template-columns: 1fr;
+    padding-bottom: 18px;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+
+  .cardFooter {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .documentCard,
+  .documentCard::before,
+  .tagRow span,
+  .detailToggle,
+  .toggleIcon,
+  .detailWrap,
+  .detailPanel {
+    transition: none;
+  }
+
+  .detailPanel {
+    opacity: 1;
+    transform: none;
+  }
+}

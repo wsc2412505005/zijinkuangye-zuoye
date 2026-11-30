@@ -1,0 +1,147 @@
+/* =========================================================
+   合规文本库 · 结果工具栏
+   ========================================================= */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.resultCount {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.resultCount strong {
+  color: var(--color-primary-light);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.activeFilter {
+  max-width: 160px;
+  overflow: hidden;
+  padding: 4px 10px;
+  border: 1px solid rgba(217, 185, 110, 0.2);
+  border-radius: var(--radius-full);
+  background: rgba(217, 185, 110, 0.07);
+  color: var(--color-text-gold);
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 排序 ---------- */
+.sortWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 26px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.025);
+  transition:
+    border-color var(--dur-2) var(--ease-premium),
+    background-color var(--dur-2) var(--ease-premium);
+}
+
+.sortWrap:hover {
+  border-color: var(--color-border-hover);
+}
+
+.sortIcon {
+  flex: 0 0 auto;
+  color: var(--color-primary);
+  font-size: 13px;
+}
+
+.sortSelect {
+  max-width: 92px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.sortSelect option {
+  background: var(--color-bg-soft);
+  color: var(--color-text);
+}
+
+.sortSelect:focus-visible {
+  border-radius: var(--radius-full);
+  outline: 2px solid rgba(217, 185, 110, 0.7);
+  outline-offset: 2px;
+}
+
+.sortCaret {
+  position: absolute;
+  right: 11px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+/* ---------- 重置 ---------- */
+.resetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    color var(--dur-2) var(--ease-premium),
+    background-color var(--dur-2) var(--ease-premium);
+}
+
+.resetBtn .iconGlyph {
+  font-size: 13px;
+}
+
+.resetBtn:hover {
+  color: var(--color-text);
+  background: var(--surface-2);
+}
+
+@media (max-width: 640px) {
+  .toolbar {
+    width: 100%;
+  }
+
+  .activeFilter {
+    max-width: 120px;
+  }
+
+  .sortWrap {
+    flex: 1 1 auto;
+  }
+
+  .sortSelect {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+}

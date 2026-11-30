@@ -1,45 +1,36 @@
-import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 
-export const useSearchStore = defineStore('search', () => {
-  const currentKeyword = ref('')
-  const searchHistory = ref([])
-  const searchSuggestions = ref([
-    '海南自贸港',
-    '矿业权',
-    '合规审查',
-    '跨境数据',
-    '环保法规',
-    '风险评估',
-    '安全生产',
-    '政策追踪'
-  ])
+export const useSearchStore = create(
+  persist(
+    (set) => ({
+      currentKeyword: '',
+      searchHistory: [],
+      searchSuggestions: [
+        '海南自贸港',
+        '矿业权',
+        '合规审查',
+        '跨境数据',
+        '环保法规',
+        '风险评估',
+        '安全生产',
+        '政策追踪'
+      ],
 
-  const setKeyword = (keyword) => {
-    currentKeyword.value = keyword
-    if (keyword && !searchHistory.value.includes(keyword)) {
-      searchHistory.value.unshift(keyword)
-      if (searchHistory.value.length > 10) {
-        searchHistory.value.pop()
-      }
+      setKeyword: (keyword) =>
+        set((state) => {
+          let searchHistory = state.searchHistory
+          if (keyword && !searchHistory.includes(keyword)) {
+            searchHistory = [keyword, ...searchHistory].slice(0, 10)
+          }
+          return { currentKeyword: keyword, searchHistory }
+        }),
+
+      clearHistory: () => set({ searchHistory: [] })
+    }),
+    {
+      name: 'zijinkuangye-search',
+      partialize: (state) => ({ searchHistory: state.searchHistory })
     }
-  }
-
-  const clearHistory = () => {
-    searchHistory.value = []
-  }
-
-  return {
-    currentKeyword,
-    searchHistory,
-    searchSuggestions,
-    setKeyword,
-    clearHistory
-  }
-}, {
-  persist: {
-    key: 'zijinkuangye-search',
-    storage: localStorage,
-    paths: ['searchHistory']
-  }
-})
+  )
+)

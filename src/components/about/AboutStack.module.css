@@ -1,0 +1,244 @@
+.about-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Architecture layers ---------- */
+.layer-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  margin-bottom: clamp(16px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.layer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-left: 1px solid var(--line);
+}
+
+.layer:first-child {
+  border-left: 0;
+}
+
+.layer-index {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.layer h4 {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.layer-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.layer-items span {
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(236, 232, 222, 0.55);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* ---------- Groups ---------- */
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.6vw, 16px);
+}
+
+.group-card {
+  padding: clamp(16px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: rgba(13, 19, 25, 0.4);
+}
+
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.group-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: rgba(217, 185, 110, 0.06);
+  color: var(--color-primary-light);
+  font-size: 15px;
+}
+
+.group-head h3 {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 16px;
+  font-weight: 850;
+  letter-spacing: 0.01em;
+}
+
+.group-sub {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+}
+
+.group-count {
+  margin-left: auto;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.item-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.item-icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--color-primary);
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.item-name {
+  display: block;
+  color: var(--color-text);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.item-desc {
+  display: block;
+  color: rgba(236, 232, 222, 0.42);
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+
+/* ---------- Metrics ---------- */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(16px, 2vw, 22px);
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+
+.metric:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.metric-value {
+  color: var(--color-text-light);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.metric-label {
+  color: var(--color-text-muted);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 1024px) {
+  .layer-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .layer:nth-child(3) {
+    border-left: 0;
+  }
+
+  .layer:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+
+  .metric:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .layer-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .layer {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .layer:first-child {
+    border-top: 0;
+  }
+
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+  }
+
+  .metric {
+    padding-left: 0;
+    border-left: 0;
+  }
+}

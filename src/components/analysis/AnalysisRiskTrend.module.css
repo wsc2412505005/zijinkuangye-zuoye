@@ -1,0 +1,133 @@
+.chart-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  padding: clamp(18px, 2vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.042), rgba(255, 255, 255, 0.008) 58%, rgba(255, 255, 255, 0.02)),
+    var(--color-bg-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.chart-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.chart-card-title {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.time-range-select {
+  padding: 7px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-2) var(--ease-premium),
+    background-color var(--dur-2) var(--ease-premium);
+}
+
+.time-range-select:hover {
+  border-color: var(--color-border-hover);
+  background: var(--surface-2);
+}
+
+.time-range-select option {
+  background: var(--color-bg-soft);
+  color: var(--color-text);
+}
+
+.chart-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.trend-svg {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  min-height: 200px;
+  margin: 0 auto;
+}
+
+.trend-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw-line 1s ease-out forwards;
+}
+
+.trend-line:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.trend-line:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.trend-line:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.data-point {
+  opacity: 0;
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.data-point:nth-child(n) {
+  animation-delay: 0.8s;
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.trend-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 24px;
+  margin-top: 14px;
+}
+
+.trend-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-size: 11.5px;
+}
+
+.trend-legend-line {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+}

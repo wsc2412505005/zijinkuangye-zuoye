@@ -1,21 +1,28 @@
 import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
+import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [react()],
   resolve: {
     alias: {
-      // 配置 @ 指向 src 文件夹
       '@': resolve(__dirname, 'src')
+    }
+  },
+  css: {
+    modules: {
+      localsConvention: 'camelCaseOnly'
     }
   },
   server: {
     host: '127.0.0.1',
     port: 5173,
-    headers: {
-      'Content-Security-Policy': ''
-    },
-    cors: true
+    cors: true,
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: true
+      }
+    }
   }
 })
