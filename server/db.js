@@ -113,9 +113,17 @@ function attachKeywords(rows) {
   return rows.map((row) => ({ ...row, keywords: grouped.get(row.id) || [] }))
 }
 
+let embeddedDb = null
+try {
+  // 静态引用，确保 Serverless 打包时把内嵌数据库一起打进函数
+  embeddedDb = require('./data/compliance.db.b64.js')
+} catch (error) {
+  embeddedDb = null
+}
+
 function databaseBytes() {
-  if (fs.existsSync(BUNDLE_FILE)) {
-    return Buffer.from(require(BUNDLE_FILE).replace(/\s+/g, ''), 'base64')
+  if (embeddedDb) {
+    return Buffer.from(embeddedDb.replace(/\s+/g, ''), 'base64')
   }
   if (fs.existsSync(DB_FILE)) {
     return fs.readFileSync(DB_FILE)
