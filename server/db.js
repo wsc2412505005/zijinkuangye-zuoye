@@ -1,8 +1,9 @@
 const fs = require('fs')
 const path = require('path')
-const initSqlJs = require('sql.js')
+const initSqlJs = require('sql.js/dist/sql-wasm-inline.js')
 
 const DB_FILE = path.join(__dirname, 'data', 'compliance.db')
+const BUNDLE_FILE = path.join(__dirname, 'data', 'compliance.db.b64.js')
 const SEED_FILE = path.join(__dirname, 'data', 'complianceDocs.json')
 
 const COLUMNS = [
@@ -40,7 +41,12 @@ function first(sql, params = []) {
 }
 
 function persist() {
-  fs.writeFileSync(DB_FILE, Buffer.from(db.export()))
+  try {
+    fs.writeFileSync(DB_FILE, Buffer.from(db.export()))
+  } catch (error) {
+    // Serverless 环境为只读文件系统，数据库已随包提供，无需落盘
+    if (!process.env.VERCEL) console.warn('[db] persist skipped:', error.message)
+  }
 }
 
 function createSchema() {
@@ -107,25 +113,42 @@ function attachKeywords(rows) {
   return rows.map((row) => ({ ...row, keywords: grouped.get(row.id) || [] }))
 }
 
+function databaseBytes() {
+  if (fs.existsSync(BUNDLE_FILE)) {
+    return Buffer.from(require(BUNDLE_FILE).replace(/\s+/g, ''), 'base64')
+  }
+  if (fs.existsSync(DB_FILE)) {
+    return fs.readFileSync(DB_FILE)
+  }
+  return null
+}
+
+let readyPromise = null
+
 function init() {
-  return initSqlJs({
-    locateFile: (file) => path.join(__dirname, 'node_modules', 'sql.js', 'dist', file)
-  }).then((SQL) => {
-    if (fs.existsSync(DB_FILE)) {
-      db = new SQL.Database(fs.readFileSync(DB_FILE))
+  if (readyPromise) return readyPromise
+
+  readyPromise = initSqlJs().then((SQL) => {
+    const bytes = databaseBytes()
+
+    if (bytes) {
+      db = new SQL.Database(bytes)
       const count = first('SELECT COUNT(*) AS total FROM docs')
-      if (!count || count.total === 0) {
+      if (!count || !count.total) {
         createSchema()
         seed()
       }
-      console.log(`[db] loaded ${count ? count.total : 0} docs from compliance.db`)
+      console.log(`[db] loaded ${count ? count.total : 0} docs (sqlite)`)
     } else {
       db = new SQL.Database()
       createSchema()
       seed()
     }
+
     return db
   })
+
+  return readyPromise
 }
 
 function countDocs() {
