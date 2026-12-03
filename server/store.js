@@ -15,7 +15,9 @@ function blobStore() {
   if (store) return store
   if (storeError) return null
   try {
-    store = getStore(STORE_NAME)
+    const siteID = process.env.NETLIFY_SITE_ID || process.env.SITE_ID
+    const token = process.env.NETLIFY_BLOBS_TOKEN || process.env.NETLIFY_AUTH_TOKEN
+    store = siteID && token ? getStore({ name: STORE_NAME, siteID, token }) : getStore(STORE_NAME)
     return store
   } catch (error) {
     storeError = error.message
@@ -56,6 +58,8 @@ function probe() {
   return {
     serverless: inServerless(),
     available: Boolean(blobStore()),
+    hasSiteId: Boolean(process.env.NETLIFY_SITE_ID || process.env.SITE_ID),
+    hasToken: Boolean(process.env.NETLIFY_BLOBS_TOKEN || process.env.NETLIFY_AUTH_TOKEN),
     error: storeError
   }
 }
