@@ -1,6 +1,7 @@
 const path = require('path')
 const express = require('express')
 const db = require('./db')
+const store = require('./store')
 
 const app = express()
 const WEB_DIR = process.env.WEB_DIR || path.join(__dirname, '..', 'dist')
@@ -19,7 +20,13 @@ app.use(async (req, res, next) => {
 })
 
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', docs: db.countDocs(), engine: 'sqlite', time: new Date().toISOString() })
+  res.json({
+    status: 'ok',
+    docs: db.countDocs(),
+    engine: 'sqlite',
+    time: new Date().toISOString(),
+    store: store.probe()
+  })
 })
 
 app.get('/api/meta', (req, res) => {
