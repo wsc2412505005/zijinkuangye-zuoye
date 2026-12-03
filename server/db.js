@@ -305,6 +305,24 @@ async function createDoc(payload = {}) {
   return getDoc(row.id)
 }
 
+async function deleteDoc(id) {
+  const exists = first('SELECT id FROM docs WHERE id = ?', [id])
+  if (!exists) return false
+
+  db.run('BEGIN')
+  try {
+    db.run('DELETE FROM doc_keywords WHERE doc_id = ?', [id])
+    db.run('DELETE FROM docs WHERE id = ?', [id])
+    db.run('COMMIT')
+  } catch (error) {
+    db.run('ROLLBACK')
+    throw error
+  }
+
+  await persist()
+  return true
+}
+
 module.exports = {
   init,
   countDocs,
@@ -314,5 +332,6 @@ module.exports = {
   keywordTotal,
   listDocs,
   getDoc,
-  createDoc
+  createDoc,
+  deleteDoc
 }

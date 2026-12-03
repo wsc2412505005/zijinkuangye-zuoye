@@ -95,6 +95,21 @@ app.get('/api/docs/:id', (req, res) => {
   res.json(doc)
 })
 
+app.delete('/api/docs/:id', async (req, res, next) => {
+  const id = parseInt(req.params.id, 10)
+  if (!Number.isFinite(id)) {
+    return res.status(400).json({ message: '文档 ID 无效' })
+  }
+
+  try {
+    const removed = await db.deleteDoc(id)
+    if (!removed) return res.status(404).json({ message: '文档不存在' })
+    res.json({ message: '删除成功', id })
+  } catch (error) {
+    next(error)
+  }
+})
+
 app.use('/api', (req, res) => {
   res.status(404).json({ message: '接口不存在' })
 })
