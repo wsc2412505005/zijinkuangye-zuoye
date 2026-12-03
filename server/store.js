@@ -54,14 +54,4 @@ async function saveDb(bytes) {
   }
 }
 
-function probe() {
-  return {
-    serverless: inServerless(),
-    available: Boolean(blobStore()),
-    hasSiteId: Boolean(process.env.NETLIFY_SITE_ID || process.env.SITE_ID),
-    hasToken: Boolean(process.env.NETLIFY_BLOBS_TOKEN || process.env.NETLIFY_AUTH_TOKEN),
-    error: storeError
-  }
-}
-
-module.exports = { loadDb, saveDb, inServerless, probe }
+module.exports = { loadDb, saveDb, inServerless }
