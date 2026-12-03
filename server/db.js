@@ -1,6 +1,7 @@
 const fs = require('fs')
 const path = require('path')
 const initSqlJs = require('sql.js/dist/sql-wasm-inline.js')
+const store = require('./store')
 
 const DB_FILE = path.join(__dirname, 'data', 'compliance.db')
 const BUNDLE_FILE = path.join(__dirname, 'data', 'compliance.db.b64.js')
@@ -40,13 +41,15 @@ function first(sql, params = []) {
   return all(sql, params)[0] || null
 }
 
-function persist() {
+async function persist() {
+  const bytes = Buffer.from(db.export())
   try {
-    fs.writeFileSync(DB_FILE, Buffer.from(db.export()))
+    fs.writeFileSync(DB_FILE, bytes)
   } catch (error) {
-    // Serverless 环境为只读文件系统，数据库已随包提供，无需落盘
-    if (!process.env.VERCEL) console.warn('[db] persist skipped:', error.message)
+    // Serverless 环境为只读文件系统，改由对象存储持久化
+    if (!store.inServerless()) console.warn('[db] persist skipped:', error.message)
   }
+  await store.saveDb(bytes)
 }
 
 function createSchema() {
@@ -73,7 +76,7 @@ function createSchema() {
   db.run('CREATE INDEX idx_keywords_name ON doc_keywords (keyword)')
 }
 
-function seed() {
+async function seed() {
   const docs = JSON.parse(fs.readFileSync(SEED_FILE, 'utf8'))
   const placeholders = COLUMNS.map(() => '?').join(', ')
   const insertDoc = db.prepare(`INSERT INTO docs (${COLUMNS.join(', ')}) VALUES (${placeholders})`)
@@ -93,7 +96,7 @@ function seed() {
     insertDoc.free()
     insertKeyword.free()
   }
-  persist()
+  await persist()
   console.log(`[db] seeded ${docs.length} docs from complianceDocs.json`)
 }
 
@@ -122,11 +125,12 @@ try {
 }
 
 function databaseBytes() {
-  if (embeddedDb) {
-    return Buffer.from(embeddedDb.replace(/\s+/g, ''), 'base64')
-  }
+  // 本地/ECS 优先读取已落盘的数据库（含新增数据），Serverless 下文件只读，回退到内嵌快照
   if (fs.existsSync(DB_FILE)) {
     return fs.readFileSync(DB_FILE)
+  }
+  if (embeddedDb) {
+    return Buffer.from(embeddedDb.replace(/\s+/g, ''), 'base64')
   }
   return null
 }
@@ -136,21 +140,23 @@ let readyPromise = null
 function init() {
   if (readyPromise) return readyPromise
 
-  readyPromise = initSqlJs().then((SQL) => {
-    const bytes = databaseBytes()
+  readyPromise = initSqlJs().then(async (SQL) => {
+    // 优先加载对象存储中的最新快照（含线上写入的数据），其次才是内置库
+    const remoteBytes = await store.loadDb()
+    const bytes = remoteBytes || databaseBytes()
 
     if (bytes) {
       db = new SQL.Database(bytes)
       const count = first('SELECT COUNT(*) AS total FROM docs')
       if (!count || !count.total) {
         createSchema()
-        seed()
+        await seed()
       }
       console.log(`[db] loaded ${count ? count.total : 0} docs (sqlite)`)
     } else {
       db = new SQL.Database()
       createSchema()
-      seed()
+      await seed()
     }
 
     return db
@@ -242,6 +248,63 @@ function getDoc(id) {
   return attachKeywords([row])[0]
 }
 
+const RISK_LEVELS = ['高', '中', '低']
+
+async function createDoc(payload = {}) {
+  const text = (value, fallback = '') => {
+    if (typeof value !== 'string') return fallback
+    const trimmed = value.trim()
+    return trimmed || fallback
+  }
+
+  const nextIdRow = first('SELECT COALESCE(MAX(id), 0) + 1 AS next FROM docs')
+  const row = {
+    id: nextIdRow ? nextIdRow.next : 1,
+    title: text(payload.title),
+    sourceType: text(payload.sourceType, '政策文件'),
+    riskLevel: RISK_LEVELS.includes(payload.riskLevel) ? payload.riskLevel : '低',
+    category: text(payload.category, '合规管理'),
+    region: text(payload.region, '海南自贸港'),
+    businessStage: text(payload.businessStage, '总部布局'),
+    publishDate: text(payload.publishDate, new Date().toISOString().slice(0, 10)),
+    summary: text(payload.summary),
+    excerpt: text(payload.excerpt),
+    analysis: text(payload.analysis),
+    sourceName: text(payload.sourceName, '用户提交'),
+    sourceUrl: text(payload.sourceUrl)
+  }
+
+  db.run('BEGIN')
+  try {
+    const insertDoc = db.prepare(
+      `INSERT INTO docs (${COLUMNS.join(', ')}) VALUES (${COLUMNS.map(() => '?').join(', ')})`
+    )
+    insertDoc.run(COLUMNS.map((column) => row[column] ?? null))
+    insertDoc.free()
+
+    const keywords = Array.isArray(payload.keywords)
+      ? payload.keywords
+          .filter((keyword) => typeof keyword === 'string' && keyword.trim())
+          .map((keyword) => keyword.trim())
+          .slice(0, 20)
+      : []
+
+    if (keywords.length) {
+      const insertKeyword = db.prepare('INSERT INTO doc_keywords (doc_id, keyword) VALUES (?, ?)')
+      keywords.forEach((keyword) => insertKeyword.run([row.id, keyword]))
+      insertKeyword.free()
+    }
+
+    db.run('COMMIT')
+  } catch (error) {
+    db.run('ROLLBACK')
+    throw error
+  }
+
+  await persist()
+  return getDoc(row.id)
+}
+
 module.exports = {
   init,
   countDocs,
@@ -250,5 +313,6 @@ module.exports = {
   keywordCounts,
   keywordTotal,
   listDocs,
-  getDoc
+  getDoc,
+  createDoc
 }

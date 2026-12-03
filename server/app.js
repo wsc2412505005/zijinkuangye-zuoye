@@ -64,6 +64,25 @@ app.get('/api/docs', (req, res) => {
   res.json({ total, page, pageSize, list })
 })
 
+// 新增文献入库（写接口）
+app.post('/api/docs', async (req, res, next) => {
+  const { title } = req.body || {}
+
+  if (typeof title !== 'string' || !title.trim()) {
+    return res.status(400).json({ message: 'title 为必填项' })
+  }
+  if (title.trim().length > 120) {
+    return res.status(400).json({ message: 'title 长度不能超过 120 个字符' })
+  }
+
+  try {
+    const doc = await db.createDoc(req.body)
+    res.status(201).json(doc)
+  } catch (error) {
+    next(error)
+  }
+})
+
 app.get('/api/docs/:id', (req, res) => {
   const id = parseInt(req.params.id, 10)
   if (!Number.isFinite(id)) {
@@ -78,6 +97,15 @@ app.get('/api/docs/:id', (req, res) => {
 
 app.use('/api', (req, res) => {
   res.status(404).json({ message: '接口不存在' })
+})
+
+app.use((error, req, res, next) => {
+  // 请求体解析失败等客户端错误由 body-parser 带上 status
+  if (error.status && error.status < 500) {
+    return res.status(error.status).json({ message: '请求体格式错误，请提交合法 JSON' })
+  }
+  console.error('[api] error:', error)
+  res.status(500).json({ message: '服务器内部错误' })
 })
 
 // 单服务模式：托管前端静态资源并支持 SPA 回退（ECS 由 Nginx 处理，不受影响）
