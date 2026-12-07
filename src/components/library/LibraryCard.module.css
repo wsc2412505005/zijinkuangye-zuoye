@@ -316,6 +316,40 @@
   color: var(--color-primary-light);
 }
 
+.deleteBtn {
+  display: inline-flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 6px 12px;
+  border: 1px solid rgba(239, 123, 123, 0.28);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: rgba(239, 123, 123, 0.85);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-2) var(--ease-premium),
+    background-color var(--dur-2) var(--ease-premium);
+}
+
+.deleteBtn svg {
+  font-size: 12px;
+}
+
+.deleteBtn:hover:not(:disabled) {
+  border-color: rgba(239, 123, 123, 0.55);
+  background: rgba(239, 123, 123, 0.08);
+}
+
+.deleteBtn:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
 /* ---------- 来源色调 ---------- */
 .tonePolicy {
   --tone-color: var(--color-primary);

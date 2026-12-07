@@ -17,7 +17,7 @@ const riskToneMap = {
   低: 'jade',
 }
 
-export default function LibraryCard({ doc, expanded = false, onToggleDetail }) {
+export default function LibraryCard({ doc, expanded = false, onToggleDetail, onDelete, deleting = false }) {
   return (
     <article
       className={[styles.documentCard, toneClassMap[doc.tone], expanded && styles.isExpanded]
@@ -83,6 +83,16 @@ export default function LibraryCard({ doc, expanded = false, onToggleDetail }) {
               {doc.sourceName}
               <IconGlyph name="external" />
             </a>
+
+            <button
+              type="button"
+              className={styles.deleteBtn}
+              onClick={() => onDelete?.(doc)}
+              disabled={deleting}
+            >
+              <IconGlyph name="trash" className={styles.iconGlyph} />
+              {deleting ? '删除中…' : '从数据库删除'}
+            </button>
           </div>
         </div>
       </div>

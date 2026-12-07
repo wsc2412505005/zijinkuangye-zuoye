@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import docs from '../data/complianceDocs.json'
+import { keywordApi } from '../api/keyword.js'
 import KeywordCloud from '../components/keywords/KeywordCloud.jsx'
 import KeywordDashboard from '../components/keywords/KeywordDashboard.jsx'
 import KeywordRelatedList from '../components/keywords/KeywordRelatedList.jsx'
@@ -34,8 +35,25 @@ export default function Keywords() {
   const pageRef = useRef(null)
   const [activeKeyword, setActiveKeyword] = useState('')
   const [keywordQuery, setKeywordQuery] = useState('')
+  const [remoteKeywords, setRemoteKeywords] = useState(null)
+
+  // 关键词排行优先采用后端 doc_keywords 聚合结果，接口异常时退回本地快照统计
+  useEffect(() => {
+    let alive = true
+    keywordApi
+      .getTopKeywords({ limit: 1000 })
+      .then((list) => {
+        if (alive && list.length) setRemoteKeywords(list)
+      })
+      .catch(() => {})
+    return () => {
+      alive = false
+    }
+  }, [])
 
   const keywordsList = useMemo(() => {
+    if (remoteKeywords) return remoteKeywords
+
     const map = {}
     docs.forEach((doc) => {
       if (doc.keywords && Array.isArray(doc.keywords)) {
@@ -45,7 +63,7 @@ export default function Keywords() {
       }
     })
     return Object.entries(map).map(([name, count]) => ({ name, count }))
-  }, [])
+  }, [remoteKeywords])
 
   const totalKeywords = keywordsList.length
 

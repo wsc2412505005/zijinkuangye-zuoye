@@ -300,3 +300,46 @@
     transition: none;
   }
 }
+
+/* ---------- 新增文献表单 ---------- */
+.createForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.formSpan {
+  grid-column: 1 / -1;
+}
+
+.createForm input,
+.createForm select,
+.createForm textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-text);
+  font-size: 13px;
+  outline: none;
+  resize: vertical;
+  transition: border-color var(--dur-2) var(--ease-premium);
+}
+
+.createForm input:focus,
+.createForm select:focus,
+.createForm textarea:focus {
+  border-color: rgba(217, 185, 110, 0.55);
+}
+
+.createForm select option {
+  background: var(--color-bg-soft);
+  color: var(--color-text);
+}
+
+@media (max-width: 640px) {
+  .createForm {
+    grid-template-columns: 1fr;
+  }
+}

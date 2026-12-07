@@ -61,6 +61,14 @@ export default function IconGlyph({ name, className = '', ...rest }) {
       {name === 'menu' && <path d="M3 12h18M3 6h18M3 18h18" />}
       {name === 'x' && <path d="M18 6L6 18M6 6l12 12" />}
       {name === 'plus' && <path d="M12 5v14M5 12h14" />}
+      {name === 'trash' && (
+        <>
+          <polyline points="3 6 5 6 21 6" />
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+          <path d="M10 11v6M14 11v6" />
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+        </>
+      )}
       {name === 'minus' && <path d="M5 12h14" />}
       {name === 'chevron-right' && <path d="M9 18l6-6-6-6" />}
       {name === 'chevron-left' && <path d="M15 18l-6-6 6-6" />}

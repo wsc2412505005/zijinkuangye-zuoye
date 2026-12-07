@@ -8,12 +8,37 @@ import LibraryPagination from '../components/library/LibraryPagination.jsx'
 import LibrarySidebar from '../components/library/LibrarySidebar.jsx'
 import LibraryToolbar from '../components/library/LibraryToolbar.jsx'
 import ExportButton from '../components/library/ExportButton.jsx'
-import { Button, EmptyState, PageHero } from '../components/ui/index.js'
+import { Button, EmptyState, Field, Modal, PageHero } from '../components/ui/index.js'
+import { documentApi } from '../api/document.js'
+import { dataSource, refreshDocsFromApi } from '../api/bootstrap.js'
+import { useNotificationStore } from '../stores/notification.js'
 import styles from './Library.module.css'
 
 const PAGE_SIZE = 3
 
 const RISK_LEVELS = ['高', '中', '低']
+
+const SOURCE_TYPES = ['政策文件', '法律法规', '政策解读', '行业新闻', '企业报告', '国际规则']
+
+const REGIONS = ['海南自贸港', '全国', '全球']
+
+const BUSINESS_STAGES = ['总部布局', '投资设立', '跨境结算', '海外贸易', '供应链管理', '战略规划']
+
+const EMPTY_FORM = {
+  title: '',
+  sourceType: '政策文件',
+  riskLevel: '低',
+  category: '合规管理',
+  region: '海南自贸港',
+  businessStage: '总部布局',
+  publishDate: '',
+  summary: '',
+  excerpt: '',
+  analysis: '',
+  sourceName: '',
+  sourceUrl: '',
+  keywords: '',
+}
 
 const categoryDefinitions = [
   {
@@ -97,7 +122,11 @@ export default function Library() {
   const [sortOrder, setSortOrder] = useState('desc')
   const [currentPage, setCurrentPage] = useState(1)
   const [expandedId, setExpandedId] = useState(null)
-
+  const [version, setVersion] = useState(0)
+  const [formOpen, setFormOpen] = useState(false)
+  const [form, setForm] = useState(EMPTY_FORM)
+  const [saving, setSaving] = useState(false)
+  const [deletingId, setDeletingId] = useState(null)
   const pageRef = useRef(null)
   const observedMotionElements = useRef(new WeakSet())
   const libraryRevealObserver = useRef(null)
@@ -132,7 +161,8 @@ export default function Library() {
           .join(' ')
           .toLowerCase(),
       })),
-    [],
+    // docs 为接口返回后原地替换的共享数组，version 变化时重新计算
+    [version],
   )
 
   const query = search.trim().toLowerCase()
@@ -341,6 +371,62 @@ export default function Library() {
     setExpandedId((current) => (current === id ? null : id))
   }
 
+  function openForm() {
+    setForm(EMPTY_FORM)
+    setFormOpen(true)
+  }
+
+  function updateField(field) {
+    return (event) => setForm((current) => ({ ...current, [field]: event.target.value }))
+  }
+
+  async function handleCreate(event) {
+    event.preventDefault()
+
+    if (!form.title.trim()) {
+      useNotificationStore.getState().warning('请填写文献标题')
+      return
+    }
+
+    setSaving(true)
+    try {
+      const created = await documentApi.create({
+        ...form,
+        keywords: form.keywords
+          .split(/[,，;；\s]+/)
+          .map((keyword) => keyword.trim())
+          .filter(Boolean),
+      })
+      await refreshDocsFromApi()
+      setVersion((value) => value + 1)
+      setFormOpen(false)
+      setForm(EMPTY_FORM)
+      setCurrentPage(1)
+      useNotificationStore.getState().success(`已写入数据库：${created.title}`)
+    } catch (error) {
+      useNotificationStore.getState().error(error.response?.data?.message || '新增失败，请稍后重试')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function handleDelete(doc) {
+    if (!window.confirm(`确定从数据库删除《${doc.title}》？`)) return
+
+    setDeletingId(doc.id)
+    try {
+      await documentApi.remove(doc.id)
+      await refreshDocsFromApi()
+      setVersion((value) => value + 1)
+      setExpandedId(null)
+      useNotificationStore.getState().success('已从数据库删除该文献')
+    } catch (error) {
+      useNotificationStore.getState().error(error.response?.data?.message || '删除失败，请稍后重试')
+    } finally {
+      setDeletingId(null)
+    }
+  }
+
   return (
     <main className={styles.page} ref={pageRef}>
       <PageHero
@@ -400,8 +486,10 @@ export default function Library() {
                 filteredTotal={filteredDocs.length}
                 activeLabel={activeFilterLabel}
                 sortOrder={sortOrder}
+                dataSource={dataSource.mode}
                 onReset={resetFilters}
                 onToggleSort={toggleSort}
+                onCreate={openForm}
               />
             </div>
 
@@ -481,6 +569,8 @@ export default function Library() {
                       doc={doc}
                       expanded={expandedId === doc.id}
                       onToggleDetail={toggleDetail}
+                      onDelete={handleDelete}
+                      deleting={deletingId === doc.id}
                     />
                   </div>
                 ))}
@@ -513,6 +603,133 @@ export default function Library() {
       <span id="classification" className={styles.anchorTarget}></span>
       <span id="keyword-analysis" className={styles.anchorTarget}></span>
       <LibraryFooter />
+
+      <Modal
+        open={formOpen}
+        onClose={() => setFormOpen(false)}
+        title="新增合规文献"
+        subtitle="提交后经 Node.js 接口写入 SQLite 数据库，列表会重新从后端加载"
+        size="lg"
+        footer={
+          <>
+            <Button variant="ghost" size="sm" onClick={() => setFormOpen(false)}>
+              取消
+            </Button>
+            <Button type="submit" form="create-doc-form" size="sm" disabled={saving}>
+              {saving ? '写入中…' : '写入数据库'}
+            </Button>
+          </>
+        }
+      >
+        <form id="create-doc-form" className={styles.createForm} onSubmit={handleCreate}>
+          <Field label="文献标题" required htmlFor="doc-title" className={styles.formSpan}>
+            <input
+              id="doc-title"
+              type="text"
+              maxLength={120}
+              value={form.title}
+              onChange={updateField('title')}
+              placeholder="例如：海南自贸港跨境数据流动合规指引"
+            />
+          </Field>
+
+          <Field label="信息来源类型" htmlFor="doc-source">
+            <select id="doc-source" value={form.sourceType} onChange={updateField('sourceType')}>
+              {SOURCE_TYPES.map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="风险等级" htmlFor="doc-risk">
+            <select id="doc-risk" value={form.riskLevel} onChange={updateField('riskLevel')}>
+              {RISK_LEVELS.map((level) => (
+                <option key={level} value={level}>
+                  {level}风险
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="合规分类" htmlFor="doc-category">
+            <input
+              id="doc-category"
+              type="text"
+              value={form.category}
+              onChange={updateField('category')}
+              placeholder="如：数据合规"
+            />
+          </Field>
+
+          <Field label="适用区域" htmlFor="doc-region">
+            <select id="doc-region" value={form.region} onChange={updateField('region')}>
+              {REGIONS.map((region) => (
+                <option key={region} value={region}>
+                  {region}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="业务阶段" htmlFor="doc-stage">
+            <select id="doc-stage" value={form.businessStage} onChange={updateField('businessStage')}>
+              {BUSINESS_STAGES.map((stage) => (
+                <option key={stage} value={stage}>
+                  {stage}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="发布日期" htmlFor="doc-date">
+            <input id="doc-date" type="date" value={form.publishDate} onChange={updateField('publishDate')} />
+          </Field>
+
+          <Field label="关键词" hint="多个关键词用逗号分隔" htmlFor="doc-keywords">
+            <input
+              id="doc-keywords"
+              type="text"
+              value={form.keywords}
+              onChange={updateField('keywords')}
+              placeholder="海南自贸港, 数据合规"
+            />
+          </Field>
+
+          <Field label="发布机构" htmlFor="doc-source-name">
+            <input
+              id="doc-source-name"
+              type="text"
+              value={form.sourceName}
+              onChange={updateField('sourceName')}
+              placeholder="如：海南省人民政府"
+            />
+          </Field>
+
+          <Field label="原文链接" htmlFor="doc-source-url">
+            <input
+              id="doc-source-url"
+              type="url"
+              value={form.sourceUrl}
+              onChange={updateField('sourceUrl')}
+              placeholder="https://"
+            />
+          </Field>
+
+          <Field label="内容摘要" className={styles.formSpan} htmlFor="doc-summary">
+            <textarea id="doc-summary" rows={3} value={form.summary} onChange={updateField('summary')} />
+          </Field>
+
+          <Field label="原文要点" className={styles.formSpan} htmlFor="doc-excerpt">
+            <textarea id="doc-excerpt" rows={2} value={form.excerpt} onChange={updateField('excerpt')} />
+          </Field>
+
+          <Field label="合规影响分析" className={styles.formSpan} htmlFor="doc-analysis">
+            <textarea id="doc-analysis" rows={3} value={form.analysis} onChange={updateField('analysis')} />
+          </Field>
+        </form>
+      </Modal>
     </main>
   )
 }
