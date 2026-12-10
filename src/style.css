@@ -11,11 +11,11 @@
   /* ---- 基础色：黑曜石蓝黑，低反射、低疲劳 ---- */
   --color-bg: #0a0e12;
   --color-bg-soft: #0e141a;
-  --color-bg-card: rgba(16, 23, 30, 0.76);
+  --color-bg-card: rgba(24, 32, 40, 0.82);
   --color-surface: rgba(12, 17, 23, 0.86);
-  --surface-1: rgba(255, 255, 255, 0.028);
-  --surface-2: rgba(255, 255, 255, 0.05);
-  --surface-3: rgba(255, 255, 255, 0.075);
+  --surface-1: rgba(255, 255, 255, 0.038);
+  --surface-2: rgba(255, 255, 255, 0.062);
+  --surface-3: rgba(255, 255, 255, 0.085);
 
   /* ---- 主色：香槟金，降低饱和度，提升高级感 ---- */
   --color-primary: #d9b96e;
@@ -39,8 +39,8 @@
 
   /* ---- 文本：暖白，长时间阅读更舒适 ---- */
   --color-text: #ece8de;
-  --color-text-muted: rgba(226, 230, 236, 0.58);
-  --color-text-light: #ffffff;
+  --color-text-muted: rgba(226, 230, 236, 0.72);
+  --color-text-light: #f7f3ea;
   --color-text-gold: #e8cf95;
 
   /* ---- 描边：极细、低对比 ---- */
@@ -54,9 +54,9 @@
   --font-mono: 'JetBrains Mono', 'SFMono-Regular', 'Consolas', monospace;
 
   /* ---- 字号：流式排版 ---- */
-  --text-xs: 12px;
-  --text-sm: 13px;
-  --text-base: 15px;
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-base: 16px;
   --text-lg: 18px;
   --text-xl: 20px;
   --text-2xl: 24px;
@@ -99,7 +99,7 @@
 
   /* ---- 阴影：柔和环境光，而非黑色硬阴影 ---- */
   --shadow-deep: 0 40px 120px rgba(0, 0, 0, 0.55);
-  --shadow-glow: 0 18px 50px rgba(217, 185, 110, 0.16);
+  --shadow-glow: 0 18px 50px rgba(217, 185, 110, 0.1);
   --shadow-glow-gray: 0 18px 50px rgba(0, 0, 0, 0.3);
   --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.28);
   --shadow-lift: 0 26px 60px rgba(0, 0, 0, 0.4);

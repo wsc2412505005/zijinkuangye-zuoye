@@ -279,15 +279,15 @@
   font-size: clamp(38px, 5vw, 70px);
   /* 900 在中文黑体上过于板结，降到 800 并放松字距 */
   font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  letter-spacing: 0;
+  line-height: 1.22;
 }
 
 .heroDesc {
   max-width: 520px;
   margin: 0 0 clamp(26px, 2.5vw, 34px);
-  color: rgba(236, 232, 222, 0.62);
-  font-size: clamp(14px, 1.15vw, 15.5px);
+  color: rgba(236, 232, 222, 0.78);
+  font-size: clamp(15px, 1.2vw, 16.5px);
   line-height: 1.9;
   text-wrap: pretty;
 }
