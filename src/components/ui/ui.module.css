@@ -219,13 +219,13 @@
 }
 
 .badgeWarn {
-  color: #edbb7d;
+  color: #e3a76a;
   background: rgba(208, 138, 62, 0.1);
   border-color: rgba(208, 138, 62, 0.22);
 }
 
 .badgeDanger {
-  color: #f0939a;
+  color: #d98a8a;
   background: rgba(194, 91, 91, 0.1);
   border-color: rgba(194, 91, 91, 0.22);
 }
