@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿import { useState } from 'react'
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿import { useState } from 'react'
 import styles from './AnalysisRiskTrend.module.css'
 
 const formatMonth = (month) => {
@@ -77,16 +77,16 @@ export default function AnalysisRiskTrend({ data, onUpdateRange }) {
         <svg viewBox={`0 0 ${chartWidth} 235`} className={styles.trendSvg}>
           <defs>
             <linearGradient id="highGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#e06c75" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="#e06c75" stopOpacity="0" />
+              <stop offset="0%" stopColor="#c25b5b" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#c25b5b" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="mediumGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#e0a458" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="#e0a458" stopOpacity="0" />
+              <stop offset="0%" stopColor="#d08a3e" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#d08a3e" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="lowGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#4ec9a0" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="#4ec9a0" stopOpacity="0" />
+              <stop offset="0%" stopColor="#4fa98a" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#4fa98a" stopOpacity="0" />
             </linearGradient>
           </defs>
 
@@ -118,7 +118,7 @@ export default function AnalysisRiskTrend({ data, onUpdateRange }) {
             <path
               d={highLinePath}
               fill="none"
-              stroke="#e06c75"
+              stroke="#c25b5b"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -130,7 +130,7 @@ export default function AnalysisRiskTrend({ data, onUpdateRange }) {
                 cx={point.x}
                 cy={point.y}
                 r="4"
-                fill="#e06c75"
+                fill="#c25b5b"
                 className={styles.dataPoint}
               />
             ))}
@@ -141,7 +141,7 @@ export default function AnalysisRiskTrend({ data, onUpdateRange }) {
             <path
               d={mediumLinePath}
               fill="none"
-              stroke="#e0a458"
+              stroke="#d08a3e"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -153,7 +153,7 @@ export default function AnalysisRiskTrend({ data, onUpdateRange }) {
                 cx={point.x}
                 cy={point.y}
                 r="4"
-                fill="#e0a458"
+                fill="#d08a3e"
                 className={styles.dataPoint}
               />
             ))}
@@ -164,7 +164,7 @@ export default function AnalysisRiskTrend({ data, onUpdateRange }) {
             <path
               d={lowLinePath}
               fill="none"
-              stroke="#4ec9a0"
+              stroke="#4fa98a"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -176,7 +176,7 @@ export default function AnalysisRiskTrend({ data, onUpdateRange }) {
                 cx={point.x}
                 cy={point.y}
                 r="4"
-                fill="#4ec9a0"
+                fill="#4fa98a"
                 className={styles.dataPoint}
               />
             ))}
@@ -199,15 +199,15 @@ export default function AnalysisRiskTrend({ data, onUpdateRange }) {
         </svg>
         <div className={styles.trendLegend}>
           <span className={styles.trendLegendItem}>
-            <span className={styles.trendLegendLine} style={{ background: '#e06c75' }}></span>
+            <span className={styles.trendLegendLine} style={{ background: '#c25b5b' }}></span>
             <span>高风险</span>
           </span>
           <span className={styles.trendLegendItem}>
-            <span className={styles.trendLegendLine} style={{ background: '#e0a458' }}></span>
+            <span className={styles.trendLegendLine} style={{ background: '#d08a3e' }}></span>
             <span>中风险</span>
           </span>
           <span className={styles.trendLegendItem}>
-            <span className={styles.trendLegendLine} style={{ background: '#4ec9a0' }}></span>
+            <span className={styles.trendLegendLine} style={{ background: '#4fa98a' }}></span>
             <span>低风险</span>
           </span>
         </div>

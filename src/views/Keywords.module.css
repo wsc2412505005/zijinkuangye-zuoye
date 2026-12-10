@@ -36,7 +36,7 @@
   flex-direction: column;
   gap: clamp(16px, 2vw, 22px);
   background:
-    radial-gradient(760px 280px at 6% -12%, rgba(217, 185, 110, 0.08), transparent 64%),
+    radial-gradient(760px 280px at 6% -12%, rgba(200, 162, 74, 0.08), transparent 64%),
     linear-gradient(165deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01)),
     var(--color-bg-card);
 }
@@ -86,9 +86,9 @@
 .resultCount {
   flex: 0 0 auto;
   padding: 5px 12px;
-  border: 1px solid rgba(217, 185, 110, 0.24);
+  border: 1px solid rgba(200, 162, 74, 0.24);
   border-radius: var(--radius-full);
-  background: rgba(217, 185, 110, 0.08);
+  background: rgba(200, 162, 74, 0.08);
   color: var(--color-primary-light);
   font-family: var(--font-mono);
   font-size: 11px;
@@ -122,7 +122,7 @@
 .searchBox:focus-within {
   border-color: var(--color-border-hover);
   background: rgba(255, 255, 255, 0.04);
-  box-shadow: 0 0 0 4px rgba(217, 185, 110, 0.07);
+  box-shadow: 0 0 0 4px rgba(200, 162, 74, 0.07);
 }
 
 .searchIcon {
@@ -169,7 +169,7 @@
 }
 
 .clearBtn:hover {
-  background: rgba(217, 185, 110, 0.14);
+  background: rgba(200, 162, 74, 0.14);
   color: var(--color-text-light);
 }
 
@@ -182,7 +182,7 @@
 }
 
 .legendHint {
-  color: rgba(236, 232, 222, 0.36);
+  color: rgba(230, 232, 235, 0.36);
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 600;
@@ -202,7 +202,7 @@
 .legendDot {
   display: block;
   border-radius: 50%;
-  background: rgba(236, 232, 222, 0.25);
+  background: rgba(230, 232, 235, 0.25);
 }
 
 .legendDot[data-level='max'] {
@@ -214,25 +214,25 @@
 .legendDot[data-level='high'] {
   width: 7px;
   height: 7px;
-  background: rgba(217, 185, 110, 0.78);
+  background: rgba(200, 162, 74, 0.78);
 }
 
 .legendDot[data-level='mid'] {
   width: 6px;
   height: 6px;
-  background: rgba(236, 232, 222, 0.6);
+  background: rgba(230, 232, 235, 0.6);
 }
 
 .legendDot[data-level='low'] {
   width: 5px;
   height: 5px;
-  background: rgba(236, 232, 222, 0.4);
+  background: rgba(230, 232, 235, 0.4);
 }
 
 .legendDot[data-level='min'] {
   width: 4px;
   height: 4px;
-  background: rgba(236, 232, 222, 0.26);
+  background: rgba(230, 232, 235, 0.26);
 }
 
 /* ---------------- Cloud viewport ---------------- */
@@ -259,7 +259,7 @@
 }
 
 .cloudScroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(217, 185, 110, 0.34);
+  background: rgba(200, 162, 74, 0.34);
 }
 
 .emptyWrap {
@@ -306,7 +306,7 @@
 /* ---------------- Detail panel ---------------- */
 .detailPanel {
   background:
-    radial-gradient(560px 240px at 82% -12%, rgba(217, 185, 110, 0.09), transparent 66%),
+    radial-gradient(560px 240px at 82% -12%, rgba(200, 162, 74, 0.09), transparent 66%),
     linear-gradient(165deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01)),
     var(--color-bg-card);
 }
@@ -367,8 +367,8 @@
 }
 
 .rankActive {
-  background: rgba(217, 185, 110, 0.08);
-  border-color: rgba(217, 185, 110, 0.24);
+  background: rgba(200, 162, 74, 0.08);
+  border-color: rgba(200, 162, 74, 0.24);
 }
 
 .rankNo {
@@ -399,7 +399,7 @@
 }
 
 .rankNo3 {
-  border-color: rgba(217, 185, 110, 0.22);
+  border-color: rgba(200, 162, 74, 0.22);
   background: rgba(169, 138, 63, 0.22);
   color: var(--color-primary-light);
 }
@@ -434,7 +434,7 @@
   display: block;
   height: 100%;
   border-radius: var(--radius-full);
-  background: linear-gradient(90deg, rgba(217, 185, 110, 0.9), rgba(217, 185, 110, 0.26));
+  background: linear-gradient(90deg, rgba(200, 162, 74, 0.9), rgba(200, 162, 74, 0.26));
   transition: width var(--dur-4) var(--ease-premium);
 }
 
@@ -488,7 +488,7 @@
   width: 100%;
   min-height: 2px;
   border-radius: var(--radius-sm);
-  background: linear-gradient(180deg, var(--color-primary-light), rgba(217, 185, 110, 0.26));
+  background: linear-gradient(180deg, var(--color-primary-light), rgba(200, 162, 74, 0.26));
   transition: height var(--dur-4) var(--ease-premium);
 }
 
@@ -572,7 +572,7 @@
   display: block;
   height: 100%;
   border-radius: var(--radius-full);
-  background: linear-gradient(90deg, var(--color-secondary), rgba(95, 211, 176, 0.28));
+  background: linear-gradient(90deg, var(--color-secondary), rgba(79, 169, 138, 0.28));
   transition: width var(--dur-4) var(--ease-premium);
 }
 
@@ -619,7 +619,7 @@
   display: block;
   height: 100%;
   border-radius: var(--radius-full);
-  background: linear-gradient(90deg, rgba(217, 185, 110, 0.85), rgba(217, 185, 110, 0.24));
+  background: linear-gradient(90deg, rgba(200, 162, 74, 0.85), rgba(200, 162, 74, 0.24));
   transition: width var(--dur-4) var(--ease-premium);
 }
 
@@ -687,7 +687,7 @@
 .emptyNote {
   margin: 0;
   padding: 20px 0;
-  color: rgba(236, 232, 222, 0.4);
+  color: rgba(230, 232, 235, 0.4);
   font-size: 12px;
   text-align: center;
 }

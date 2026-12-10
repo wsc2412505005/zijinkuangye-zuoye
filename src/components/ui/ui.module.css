@@ -53,24 +53,24 @@
 .btnPrimary {
   background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary) 55%, var(--color-primary-dark));
   color: #171207;
-  box-shadow: 0 10px 30px rgba(217, 185, 110, 0.18);
+  box-shadow: 0 10px 30px rgba(200, 162, 74, 0.18);
 }
 
 .btnPrimary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 44px rgba(217, 185, 110, 0.26);
+  box-shadow: 0 16px 44px rgba(200, 162, 74, 0.26);
   filter: brightness(1.04);
 }
 
 .btnJade {
   background: linear-gradient(135deg, var(--color-secondary-light), var(--color-secondary) 60%, var(--color-secondary-dark));
   color: #06130f;
-  box-shadow: 0 10px 30px rgba(95, 211, 176, 0.16);
+  box-shadow: 0 10px 30px rgba(79, 169, 138, 0.16);
 }
 
 .btnJade:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 44px rgba(95, 211, 176, 0.24);
+  box-shadow: 0 16px 44px rgba(79, 169, 138, 0.24);
 }
 
 .btnOutline {
@@ -81,7 +81,7 @@
 
 .btnOutline:hover {
   border-color: var(--color-border-hover);
-  background: rgba(217, 185, 110, 0.06);
+  background: rgba(200, 162, 74, 0.06);
   transform: translateY(-2px);
 }
 
@@ -208,26 +208,26 @@
 
 .badgeGold {
   color: var(--color-primary-light);
-  background: rgba(217, 185, 110, 0.1);
-  border-color: rgba(217, 185, 110, 0.24);
+  background: rgba(200, 162, 74, 0.1);
+  border-color: rgba(200, 162, 74, 0.24);
 }
 
 .badgeJade {
   color: var(--color-secondary-light);
-  background: rgba(95, 211, 176, 0.1);
-  border-color: rgba(95, 211, 176, 0.22);
+  background: rgba(79, 169, 138, 0.1);
+  border-color: rgba(79, 169, 138, 0.22);
 }
 
 .badgeWarn {
   color: #edbb7d;
-  background: rgba(224, 164, 88, 0.1);
-  border-color: rgba(224, 164, 88, 0.22);
+  background: rgba(208, 138, 62, 0.1);
+  border-color: rgba(208, 138, 62, 0.22);
 }
 
 .badgeDanger {
   color: #f0939a;
-  background: rgba(224, 108, 117, 0.1);
-  border-color: rgba(224, 108, 117, 0.22);
+  background: rgba(194, 91, 91, 0.1);
+  border-color: rgba(194, 91, 91, 0.22);
 }
 
 .badgeNeutral {
@@ -495,7 +495,7 @@
 .fieldControl select:focus {
   border-color: var(--color-border-hover);
   background: rgba(255, 255, 255, 0.04);
-  box-shadow: 0 0 0 4px rgba(217, 185, 110, 0.08);
+  box-shadow: 0 0 0 4px rgba(200, 162, 74, 0.08);
 }
 
 /* ---------- Modal ---------- */
@@ -518,10 +518,10 @@
   flex-direction: column;
   width: min(560px, 100%);
   max-height: min(86vh, 860px);
-  border: 1px solid rgba(217, 185, 110, 0.16);
+  border: 1px solid rgba(200, 162, 74, 0.16);
   border-radius: var(--radius-2xl);
   background:
-    radial-gradient(600px 240px at 20% 0%, rgba(217, 185, 110, 0.08), transparent 70%),
+    radial-gradient(600px 240px at 20% 0%, rgba(200, 162, 74, 0.08), transparent 70%),
     #0d1319;
   box-shadow: var(--shadow-deep);
   overflow: hidden;
@@ -608,7 +608,7 @@
   margin-bottom: 4px;
   border: 1px solid var(--color-border);
   border-radius: 50%;
-  background: rgba(217, 185, 110, 0.06);
+  background: rgba(200, 162, 74, 0.06);
   color: var(--color-primary);
   font-size: 24px;
 }

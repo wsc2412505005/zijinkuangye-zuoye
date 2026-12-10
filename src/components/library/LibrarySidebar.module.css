@@ -73,9 +73,9 @@
   align-items: flex-end;
   gap: 2px;
   padding: 6px 10px;
-  border: 1px solid rgba(217, 185, 110, 0.16);
+  border: 1px solid rgba(200, 162, 74, 0.16);
   border-radius: var(--radius-md);
-  background: rgba(217, 185, 110, 0.06);
+  background: rgba(200, 162, 74, 0.06);
 }
 
 .totalLabel {
@@ -121,7 +121,7 @@
 .resetBtn:hover {
   color: var(--color-primary-light);
   border-color: var(--color-border-hover);
-  background: rgba(217, 185, 110, 0.06);
+  background: rgba(200, 162, 74, 0.06);
 }
 
 /* ---------- 分组 ---------- */
@@ -139,7 +139,7 @@
 
 .groupTitle {
   margin: 0;
-  color: rgba(236, 232, 222, 0.5);
+  color: rgba(230, 232, 235, 0.5);
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 600;
@@ -179,8 +179,8 @@
 
 .optionActive {
   color: var(--color-primary-light);
-  border-color: rgba(217, 185, 110, 0.2);
-  background: rgba(217, 185, 110, 0.09);
+  border-color: rgba(200, 162, 74, 0.2);
+  background: rgba(200, 162, 74, 0.09);
 }
 
 .optionDot {
@@ -188,13 +188,13 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: rgba(236, 232, 222, 0.3);
+  background: rgba(230, 232, 235, 0.3);
   transition: background-color var(--dur-2) var(--ease-premium);
 }
 
 .optionActive .optionDot {
   background: var(--color-primary);
-  box-shadow: 0 0 8px rgba(217, 185, 110, 0.55);
+  box-shadow: 0 0 8px rgba(200, 162, 74, 0.55);
 }
 
 .optionLabel {
@@ -210,7 +210,7 @@
   padding: 1px 7px;
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.05);
-  color: rgba(236, 232, 222, 0.56);
+  color: rgba(230, 232, 235, 0.56);
   font-family: var(--font-mono);
   font-size: 10px;
   line-height: 1.6;
@@ -220,7 +220,7 @@
 }
 
 .optionActive .optionCount {
-  background: rgba(217, 185, 110, 0.16);
+  background: rgba(200, 162, 74, 0.16);
   color: var(--color-primary-light);
 }
 

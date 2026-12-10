@@ -24,7 +24,7 @@
   letter-spacing: 0.01em;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 10px 30px rgba(217, 185, 110, 0.18);
+  box-shadow: 0 10px 30px rgba(200, 162, 74, 0.18);
   transition:
     transform var(--dur-2) var(--ease-premium),
     box-shadow var(--dur-2) var(--ease-premium),
@@ -39,7 +39,7 @@
 .exportTriggerBtn:hover {
   transform: translateY(-2px);
   filter: brightness(1.04);
-  box-shadow: 0 16px 44px rgba(217, 185, 110, 0.26);
+  box-shadow: 0 16px 44px rgba(200, 162, 74, 0.26);
 }
 
 .exportTriggerBtn:active {
@@ -58,10 +58,10 @@
   z-index: 80;
   width: min(380px, calc(100vw - 40px));
   overflow: hidden;
-  border: 1px solid rgba(217, 185, 110, 0.18);
+  border: 1px solid rgba(200, 162, 74, 0.18);
   border-radius: var(--radius-2xl);
   background:
-    radial-gradient(360px 180px at 15% 0%, rgba(217, 185, 110, 0.08), transparent 70%),
+    radial-gradient(360px 180px at 15% 0%, rgba(200, 162, 74, 0.08), transparent 70%),
     var(--color-bg-soft);
   box-shadow: var(--shadow-deep);
 }
@@ -137,7 +137,7 @@
 .previewCount {
   padding: 2px 8px;
   border-radius: var(--radius-full);
-  background: rgba(217, 185, 110, 0.1);
+  background: rgba(200, 162, 74, 0.1);
   color: var(--color-primary-light);
   font-size: 10px;
   letter-spacing: 0.04em;
@@ -180,8 +180,8 @@
 }
 
 .exportOption.active {
-  border-color: rgba(217, 185, 110, 0.34);
-  background: rgba(217, 185, 110, 0.09);
+  border-color: rgba(200, 162, 74, 0.34);
+  background: rgba(200, 162, 74, 0.09);
   color: var(--color-primary-light);
 }
 
@@ -233,8 +233,8 @@
 }
 
 .filterChip.active {
-  border-color: rgba(217, 185, 110, 0.34);
-  background: rgba(217, 185, 110, 0.1);
+  border-color: rgba(200, 162, 74, 0.34);
+  background: rgba(200, 162, 74, 0.1);
   color: var(--color-primary-light);
 }
 
@@ -286,8 +286,8 @@
 }
 
 .formatOption.active {
-  border-color: rgba(217, 185, 110, 0.34);
-  background: rgba(217, 185, 110, 0.09);
+  border-color: rgba(200, 162, 74, 0.34);
+  background: rgba(200, 162, 74, 0.09);
   color: var(--color-primary-light);
 }
 
@@ -311,7 +311,7 @@
 }
 
 .formatIcon.pdf {
-  background: rgba(224, 108, 117, 0.12);
+  background: rgba(194, 91, 91, 0.12);
   color: var(--color-danger);
 }
 
@@ -333,7 +333,7 @@
   grid-template-columns: 2fr 1fr 1fr;
   gap: 8px;
   padding: 8px 10px;
-  background: rgba(217, 185, 110, 0.06);
+  background: rgba(200, 162, 74, 0.06);
   color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: 9.5px;
@@ -361,7 +361,7 @@
 
 .previewTitle {
   overflow: hidden;
-  color: rgba(236, 232, 222, 0.76);
+  color: rgba(230, 232, 235, 0.76);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -418,7 +418,7 @@
 
 .exportBtn:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 12px 30px rgba(217, 185, 110, 0.24);
+  box-shadow: 0 12px 30px rgba(200, 162, 74, 0.24);
 }
 
 .exportBtn:disabled {
@@ -435,7 +435,7 @@
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
-  border: 1px solid rgba(95, 211, 176, 0.26);
+  border: 1px solid rgba(79, 169, 138, 0.26);
   border-radius: var(--radius-full);
   background: rgba(10, 24, 20, 0.94);
   color: var(--color-secondary-light);

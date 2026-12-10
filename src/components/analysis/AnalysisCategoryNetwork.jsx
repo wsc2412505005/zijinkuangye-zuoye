@@ -27,11 +27,11 @@ export default function AnalysisCategoryNetwork({ data }) {
   }
 
   const getNodeColor = (node, highlighted) => {
-    if (highlighted) return 'rgba(217, 185, 110, 0.9)'
+    if (highlighted) return 'rgba(200, 162, 74, 0.9)'
     const value = node.value || 0
-    if (value > 25) return 'rgba(217, 185, 110, 0.6)'
-    if (value > 15) return 'rgba(217, 185, 110, 0.4)'
-    return 'rgba(217, 185, 110, 0.2)'
+    if (value > 25) return 'rgba(200, 162, 74, 0.6)'
+    if (value > 15) return 'rgba(200, 162, 74, 0.4)'
+    return 'rgba(200, 162, 74, 0.2)'
   }
 
   const truncateLabel = (name) => {
@@ -106,7 +106,7 @@ export default function AnalysisCategoryNetwork({ data }) {
                 x2={getNodeById(link.target)?.x || 0}
                 y2={getNodeById(link.target)?.y || 0}
                 stroke={
-                  isLinkHighlighted(link) ? 'rgba(217, 185, 110, 0.8)' : 'rgba(217, 185, 110, 0.15)'
+                  isLinkHighlighted(link) ? 'rgba(200, 162, 74, 0.8)' : 'rgba(200, 162, 74, 0.15)'
                 }
                 strokeWidth={isLinkHighlighted(link) ? 2 : 1}
                 className={[styles.linkLine, isLinkHighlighted(link) && styles.linkHighlight]

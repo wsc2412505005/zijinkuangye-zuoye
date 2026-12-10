@@ -123,7 +123,7 @@
 }
 
 .bar-fill.low {
-  background: linear-gradient(90deg, #3aa88a, var(--color-success));
+  background: linear-gradient(90deg, #3a836c, var(--color-success));
 }
 
 .bar-value {

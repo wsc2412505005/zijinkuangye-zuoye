@@ -71,7 +71,7 @@ const qaDatabase = {
     content: `<strong>风险分析功能解读：</strong><br><br>
     系统对合规文献进行<strong>三级风险评估</strong>：<br><br>
     • <strong style="color:#ef4444">高风险</strong> - 需立即关注，如环保法规升级、市场波动等<br><br>
-    • <strong style="color:#e8c87e">中风险</strong> - 需持续监控，如数据合规、ESG披露等<br><br>
+    • <strong style="color:#d3ac5c">中风险</strong> - 需持续监控，如数据合规、ESG披露等<br><br>
     • <strong style="color:#10b981">低风险</strong> - 可常规管理，如税收优惠、自贸港政策等<br><br>
     <strong>风险趋势图</strong>展示近6/12个月的风险变化趋势，<strong>合规健康度</strong>综合评估企业合规状况。<br><br>
     您可以在分析页面查看详细数据。`,
@@ -194,7 +194,7 @@ export default function AIAssistant() {
       const unread = riskAlertsRef.current.filter((alert) => alert.status === 'unread')
       if (unread.length > 0) {
         const firstAlert = unread[0]
-        const levelColor = firstAlert.level === 'high' ? '#ef4444' : '#e8c87e'
+        const levelColor = firstAlert.level === 'high' ? '#ef4444' : '#d3ac5c'
         const levelText = firstAlert.level === 'high' ? '高风险' : '中风险'
 
         setMessages((prev) => [
@@ -261,7 +261,7 @@ export default function AIAssistant() {
     }
 
     all.forEach((alert) => {
-      const levelColor = alert.level === 'high' ? '#ef4444' : '#e8c87e'
+      const levelColor = alert.level === 'high' ? '#ef4444' : '#d3ac5c'
       const levelText = alert.level === 'high' ? '高风险' : '中风险'
       const unreadMark = alert.status === 'unread' ? ' <span style="color:#ef4444">●</span>' : ''
       content += `<strong style="color:${levelColor}">[${levelText}]</strong>${unreadMark} ${alert.title}<br>`
@@ -297,7 +297,7 @@ export default function AIAssistant() {
     const targetAlerts = unread.length > 0 ? unread : all
     const alert = targetAlerts[0]
 
-    let content = `<strong style="color:${alert.level === 'high' ? '#ef4444' : '#e8c87e'}">${alert.title}</strong><br><br>`
+    let content = `<strong style="color:${alert.level === 'high' ? '#ef4444' : '#d3ac5c'}">${alert.title}</strong><br><br>`
     content += `<strong>风险等级：</strong>${alert.level === 'high' ? '高风险' : '中风险'}<br>`
     content += `<strong>预警时间：</strong>${alert.time}（${alert.timeAgo}）<br><br>`
     content += `<strong>详细说明：</strong><br>${alert.message}<br><br>`
