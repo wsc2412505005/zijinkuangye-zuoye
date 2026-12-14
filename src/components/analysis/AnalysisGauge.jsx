@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿import { useEffect, useRef, useState } from 'react'
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿import { useEffect, useRef, useState } from 'react'
 import * as echarts from 'echarts'
 import styles from './AnalysisGauge.module.css'
 
@@ -24,9 +24,9 @@ export default function AnalysisGauge({
   const displayValue = Math.round(animatedValue)
 
   const valueColor = (() => {
-    if (displayValue >= 70) return '#4fa98a'
-    if (displayValue >= 30) return '#d08a3e'
-    return '#c25b5b'
+    if (displayValue >= 70) return '#4ec9a0'
+    if (displayValue >= 30) return '#e0a458'
+    return '#e06c75'
   })()
 
   const statusLevel = (() => {
@@ -137,16 +137,16 @@ export default function AnalysisGauge({
             lineStyle: {
               width: 14,
               color: [
-                [0.3, '#4fa98a'],
-                [0.7, '#d08a3e'],
-                [1, '#c25b5b']
+                [0.3, '#4ec9a0'],
+                [0.7, '#e0a458'],
+                [1, '#e06c75']
               ]
             }
           },
           pointer: {
             itemStyle: {
-              color: '#c8a24a',
-              shadowColor: 'rgba(200, 162, 74, 0.8)',
+              color: '#d9b96e',
+              shadowColor: 'rgba(217, 185, 110, 0.8)',
               shadowBlur: 10
             },
             length: '60%',
@@ -156,7 +156,7 @@ export default function AnalysisGauge({
             distance: -20,
             length: 8,
             lineStyle: {
-              color: 'rgba(200, 162, 74, 0.5)',
+              color: 'rgba(217, 185, 110, 0.5)',
               width: 2
             }
           },
@@ -164,12 +164,12 @@ export default function AnalysisGauge({
             distance: -25,
             length: 20,
             lineStyle: {
-              color: 'rgba(200, 162, 74, 0.7)',
+              color: 'rgba(217, 185, 110, 0.7)',
               width: 3
             }
           },
           axisLabel: {
-            color: 'rgba(230, 232, 235, 0.55)',
+            color: 'rgba(236, 232, 222, 0.55)',
             fontSize: 12,
             distance: 30,
             formatter: '{value}%'
@@ -179,16 +179,16 @@ export default function AnalysisGauge({
             animationDuration: 2000,
             animationEasing: 'elasticOut',
             formatter: '{value}%',
-            color: '#c8a24a',
+            color: '#d9b96e',
             fontSize: 32,
             fontWeight: '900',
             offsetCenter: [0, '75%'],
-            textShadowColor: 'rgba(200, 162, 74, 0.5)',
+            textShadowColor: 'rgba(217, 185, 110, 0.5)',
             textShadowBlur: 10
           },
           title: {
             offsetCenter: [0, '92%'],
-            color: 'rgba(230, 232, 235, 0.45)',
+            color: 'rgba(236, 232, 222, 0.45)',
             fontSize: 12
           },
           data: [

@@ -1,7 +1,7 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿import styles from './AnalysisRiskDonut.module.css'
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿import styles from './AnalysisRiskDonut.module.css'
 
 const circumference = 2 * Math.PI * 70
-const colors = ['#c25b5b', '#d08a3e', '#4fa98a']
+const colors = ['#e06c75', '#e0a458', '#4ec9a0']
 
 export default function AnalysisRiskDonut({ data }) {
   const total = data.reduce((sum, item) => sum + item.value, 0)
@@ -43,15 +43,15 @@ export default function AnalysisRiskDonut({ data }) {
         <h3 className={styles.chartCardTitle}>风险等级分布</h3>
         <div className={styles.legend}>
           <span className={styles.legendItem}>
-            <span className={styles.legendColor} style={{ background: '#c25b5b' }}></span>
+            <span className={styles.legendColor} style={{ background: '#e06c75' }}></span>
             <span>高风险</span>
           </span>
           <span className={styles.legendItem}>
-            <span className={styles.legendColor} style={{ background: '#d08a3e' }}></span>
+            <span className={styles.legendColor} style={{ background: '#e0a458' }}></span>
             <span>中风险</span>
           </span>
           <span className={styles.legendItem}>
-            <span className={styles.legendColor} style={{ background: '#4fa98a' }}></span>
+            <span className={styles.legendColor} style={{ background: '#4ec9a0' }}></span>
             <span>低风险</span>
           </span>
         </div>

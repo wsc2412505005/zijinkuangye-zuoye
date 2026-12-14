@@ -23,10 +23,10 @@ export default function AnalysisStageBar({ data }) {
           type: 'shadow'
         },
         backgroundColor: 'rgba(12, 17, 23, 0.92)',
-        borderColor: 'rgba(200, 162, 74, 0.2)',
+        borderColor: 'rgba(217, 185, 110, 0.2)',
         borderWidth: 1,
         textStyle: {
-          color: '#e6e8eb',
+          color: '#ece8de',
           fontSize: 12,
           fontFamily: 'inherit'
         }
@@ -42,16 +42,16 @@ export default function AnalysisStageBar({ data }) {
         type: 'value',
         axisLine: {
           lineStyle: {
-            color: 'rgba(230, 232, 235, 0.12)'
+            color: 'rgba(236, 232, 222, 0.12)'
           }
         },
         axisLabel: {
-          color: 'rgba(230, 232, 235, 0.5)',
+          color: 'rgba(236, 232, 222, 0.5)',
           fontSize: 11
         },
         splitLine: {
           lineStyle: {
-            color: 'rgba(230, 232, 235, 0.06)'
+            color: 'rgba(236, 232, 222, 0.06)'
           }
         }
       },
@@ -60,11 +60,11 @@ export default function AnalysisStageBar({ data }) {
         data: sortedData.map((item) => item.name),
         axisLine: {
           lineStyle: {
-            color: 'rgba(230, 232, 235, 0.12)'
+            color: 'rgba(236, 232, 222, 0.12)'
           }
         },
         axisLabel: {
-          color: 'rgba(230, 232, 235, 0.7)',
+          color: 'rgba(236, 232, 222, 0.7)',
           fontSize: 12
         }
       },
@@ -77,15 +77,15 @@ export default function AnalysisStageBar({ data }) {
           itemStyle: {
             borderRadius: [0, 6, 6, 0],
             color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-              { offset: 0, color: 'rgba(200, 162, 74, 0.45)' },
-              { offset: 1, color: '#d3ac5c' }
+              { offset: 0, color: 'rgba(217, 185, 110, 0.45)' },
+              { offset: 1, color: '#e8c87e' }
             ])
           },
           emphasis: {
             itemStyle: {
               color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
                 { offset: 0, color: 'rgba(232, 200, 126, 0.65)' },
-                { offset: 1, color: '#e6c98f' }
+                { offset: 1, color: '#f6e3b4' }
               ])
             }
           }

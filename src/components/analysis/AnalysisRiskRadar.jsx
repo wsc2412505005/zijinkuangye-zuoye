@@ -26,13 +26,13 @@ export default function AnalysisRiskRadar({ data }) {
 
     const option = {
       backgroundColor: 'transparent',
-      color: ['#c8a24a', '#4fa98a', '#7c96b3'],
+      color: ['#d9b96e', '#5fd3b0', '#7aa7d9'],
       tooltip: {
         backgroundColor: 'rgba(12, 17, 23, 0.92)',
-        borderColor: 'rgba(200, 162, 74, 0.2)',
+        borderColor: 'rgba(217, 185, 110, 0.2)',
         borderWidth: 1,
         textStyle: {
-          color: '#e6e8eb',
+          color: '#ece8de',
           fontSize: 12,
           fontFamily: 'inherit'
         }
@@ -41,7 +41,7 @@ export default function AnalysisRiskRadar({ data }) {
         data: data.map((item) => item.region),
         bottom: '2%',
         textStyle: {
-          color: 'rgba(230, 232, 235, 0.65)',
+          color: 'rgba(236, 232, 222, 0.65)',
           fontSize: 11
         }
       },
@@ -50,22 +50,22 @@ export default function AnalysisRiskRadar({ data }) {
         center: ['50%', '45%'],
         radius: '65%',
         axisName: {
-          color: 'rgba(230, 232, 235, 0.55)',
+          color: 'rgba(236, 232, 222, 0.55)',
           fontSize: 12
         },
         splitArea: {
           areaStyle: {
-            color: ['rgba(200, 162, 74, 0.035)', 'rgba(79, 169, 138, 0.03)']
+            color: ['rgba(217, 185, 110, 0.035)', 'rgba(95, 211, 176, 0.03)']
           }
         },
         axisLine: {
           lineStyle: {
-            color: 'rgba(230, 232, 235, 0.1)'
+            color: 'rgba(236, 232, 222, 0.1)'
           }
         },
         splitLine: {
           lineStyle: {
-            color: 'rgba(230, 232, 235, 0.07)'
+            color: 'rgba(236, 232, 222, 0.07)'
           }
         }
       },
@@ -84,15 +84,15 @@ export default function AnalysisRiskRadar({ data }) {
               x2: 0,
               y2: 1,
               colorStops: [
-                { offset: 0, color: 'rgba(200, 162, 74, 0.34)' },
-                { offset: 1, color: 'rgba(79, 169, 138, 0.08)' }
+                { offset: 0, color: 'rgba(217, 185, 110, 0.34)' },
+                { offset: 1, color: 'rgba(95, 211, 176, 0.08)' }
               ]
             }
           },
           symbol: 'circle',
           symbolSize: 6,
           itemStyle: {
-            color: '#c8a24a'
+            color: '#d9b96e'
           }
         }
       ]

@@ -20,9 +20,9 @@ function BrandMark() {
     <svg viewBox="0 0 32 32" className={styles.brandMark} aria-hidden="true">
       <defs>
         <linearGradient id="brandGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#ddb86a" />
-          <stop offset="55%" stopColor="#c8a24a" />
-          <stop offset="100%" stopColor="#9a7a32" />
+          <stop offset="0%" stopColor="#f2dca6" />
+          <stop offset="55%" stopColor="#d9b96e" />
+          <stop offset="100%" stopColor="#a98a3f" />
         </linearGradient>
       </defs>
       <path d="M16 2.6 27.4 9v14L16 29.4 4.6 23V9z" fill="none" stroke="url(#brandGold)" strokeWidth="1.4" />

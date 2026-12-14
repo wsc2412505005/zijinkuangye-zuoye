@@ -10,11 +10,11 @@ import { Badge, Button, Card, EmptyState, PageHero, SectionHeading } from '../co
 import styles from './Keywords.module.css'
 
 const SOURCE_COLORS = {
-  法律法规: 'rgba(200, 162, 74, 0.9)',
-  政策文件: 'rgba(79, 169, 138, 0.9)',
+  法律法规: 'rgba(217, 185, 110, 0.9)',
+  政策文件: 'rgba(95, 211, 176, 0.9)',
   行业标准: 'rgba(122, 167, 217, 0.9)',
-  学术论文: 'rgba(208, 138, 62, 0.9)',
-  新闻资讯: 'rgba(230, 232, 235, 0.45)'
+  学术论文: 'rgba(224, 164, 88, 0.9)',
+  新闻资讯: 'rgba(236, 232, 222, 0.45)'
 }
 
 const TREND_MONTHS = ['1月', '2月', '3月', '4月', '5月', '6月']
@@ -211,7 +211,7 @@ export default function Keywords() {
       .map(([name, count]) => ({
         name,
         count,
-        color: SOURCE_COLORS[name] || 'rgba(200, 162, 74, 0.9)'
+        color: SOURCE_COLORS[name] || 'rgba(217, 185, 110, 0.9)'
       }))
       .sort((a, b) => b.count - a.count)
       .slice(0, 5)

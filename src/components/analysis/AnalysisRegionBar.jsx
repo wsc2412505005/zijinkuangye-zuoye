@@ -2,9 +2,9 @@ import { useRef, useState } from 'react'
 import styles from './AnalysisRegionBar.module.css'
 
 const colors = [
-  'rgba(200, 162, 74, 0.9)',
-  'rgba(79, 169, 138, 0.85)',
-  'rgba(208, 138, 62, 0.85)',
+  'rgba(217, 185, 110, 0.9)',
+  'rgba(95, 211, 176, 0.85)',
+  'rgba(224, 164, 88, 0.85)',
   'rgba(122, 167, 217, 0.85)',
   'rgba(242, 220, 166, 0.9)'
 ]

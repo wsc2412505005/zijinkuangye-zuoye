@@ -11,7 +11,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-2xl);
   background:
-    radial-gradient(360px 160px at 0% 0%, rgba(200, 162, 74, 0.05), transparent 62%),
+    radial-gradient(360px 160px at 0% 0%, rgba(217, 185, 110, 0.05), transparent 62%),
     linear-gradient(165deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.008)),
     var(--color-bg-card);
   backdrop-filter: blur(18px) saturate(1.05);
@@ -28,7 +28,7 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(200, 162, 74, 0.34), transparent);
+  background: linear-gradient(90deg, transparent, rgba(217, 185, 110, 0.34), transparent);
   opacity: 0;
   transition: opacity var(--dur-3) var(--ease-premium);
 }
@@ -44,7 +44,7 @@
 }
 
 .isExpanded {
-  border-color: rgba(200, 162, 74, 0.28);
+  border-color: rgba(217, 185, 110, 0.28);
   box-shadow: var(--shadow-lift);
 }
 
@@ -78,9 +78,9 @@
   background: rgba(255, 255, 255, 0.03);
   color: var(--tone-color, var(--color-primary));
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   white-space: nowrap;
 }
 
@@ -94,16 +94,16 @@
 }
 
 .riskBadge {
-  font-size: 11.5px;
+  font-size: 10.5px;
 }
 
 /* ---------- 标题 / 摘要 ---------- */
 .title {
   margin: 0;
   color: var(--color-text-light);
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 0;
+  font-size: 17px;
+  font-weight: 850;
+  letter-spacing: -0.01em;
   line-height: 1.45;
   display: -webkit-box;
   overflow: hidden;
@@ -123,7 +123,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   color: var(--color-text-muted);
-  font-size: 14.5px;
+  font-size: 13px;
   line-height: 1.85;
 }
 
@@ -136,11 +136,11 @@
 }
 
 .keywordLabel {
-  color: rgba(230, 232, 235, 0.55);
+  color: rgba(236, 232, 222, 0.38);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.2em;
 }
 
 .tagRow {
@@ -153,9 +153,9 @@
   padding: 4px 10px;
   border: 1px solid var(--line);
   border-radius: var(--radius-full);
-  background: rgba(200, 162, 74, 0.05);
-  color: rgba(230, 232, 235, 0.78);
-  font-size: 12.5px;
+  background: rgba(217, 185, 110, 0.05);
+  color: rgba(236, 232, 222, 0.7);
+  font-size: 11.5px;
   line-height: 1.5;
   transition:
     color var(--dur-2) var(--ease-premium),
@@ -164,9 +164,9 @@
 }
 
 .documentCard:hover .tagRow span {
-  color: rgba(230, 232, 235, 0.86);
-  border-color: rgba(200, 162, 74, 0.2);
-  background: rgba(200, 162, 74, 0.08);
+  color: rgba(236, 232, 222, 0.86);
+  border-color: rgba(217, 185, 110, 0.2);
+  background: rgba(217, 185, 110, 0.08);
 }
 
 /* ---------- 底部 ---------- */
@@ -185,9 +185,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: rgba(230, 232, 235, 0.6);
+  color: rgba(236, 232, 222, 0.46);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 0.04em;
 }
 
@@ -218,7 +218,7 @@
 .detailToggle:hover {
   color: var(--color-primary-light);
   border-color: var(--color-border-hover);
-  background: rgba(200, 162, 74, 0.08);
+  background: rgba(217, 185, 110, 0.08);
   transform: translateY(-1px);
 }
 
@@ -283,15 +283,15 @@
   margin-bottom: 7px;
   color: var(--color-primary);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.18em;
 }
 
 .detailSection p {
   margin: 0;
-  color: rgba(230, 232, 235, 0.8);
-  font-size: 14px;
+  color: rgba(236, 232, 222, 0.72);
+  font-size: 12.5px;
   line-height: 1.85;
 }
 
@@ -368,7 +368,7 @@
 }
 
 .toneData {
-  --tone-color: rgba(230, 232, 235, 0.6);
+  --tone-color: rgba(236, 232, 222, 0.6);
 }
 
 .toneEsg {
