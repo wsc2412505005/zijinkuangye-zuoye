@@ -122,6 +122,7 @@ export default function LibraryTopNav() {
         className={[
           styles.header,
           isHome && styles.isHome,
+          isHome && styles.inkNav,
           (scrolled || !isHome || menuOpen) && styles.isElevated
         ]
           .filter(Boolean)

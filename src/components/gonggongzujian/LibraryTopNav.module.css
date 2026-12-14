@@ -214,6 +214,58 @@
   transform: translateY(-6px) rotate(-45deg);
 }
 
+/* ---------- 首页水墨版：方形笔触导航 ---------- */
+.inkNav.isElevated {
+  background: rgba(8, 7, 6, 0.9);
+  border-bottom-color: rgba(201, 162, 39, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.inkNav .brandText strong {
+  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.inkNav .navLink {
+  border-radius: 2px;
+  color: rgba(236, 231, 220, 0.6);
+}
+
+.inkNav .navLink:hover {
+  color: #f0e9da;
+  background: rgba(236, 231, 220, 0.05);
+}
+
+.inkNav .navLinkActive {
+  color: #e8c87a;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 rgba(201, 162, 39, 0.8);
+}
+
+.inkNav .navLinkActive::after {
+  display: none;
+}
+
+.inkNav .iconBtn,
+.inkNav .contactBtn {
+  border-radius: 2px;
+  border-color: rgba(201, 162, 39, 0.22);
+}
+
+.inkNav .iconBtn:hover,
+.inkNav .iconBtnActive {
+  color: #e8c87a;
+  background: rgba(201, 162, 39, 0.08);
+  border-color: rgba(201, 162, 39, 0.4);
+}
+
+.inkNav .contactBtn:hover {
+  color: #e8c87a;
+  border-color: rgba(201, 162, 39, 0.4);
+}
+
 /* ---------- Search layer ---------- */
 .searchScrim {
   position: fixed;
