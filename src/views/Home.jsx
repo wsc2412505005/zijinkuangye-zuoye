@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import docs from '../data/complianceDocs.json'
 import heroImg from '../assets/guofeng/hero-ink.jpg'
@@ -25,8 +25,28 @@ function cellLevel(count) {
   return 'c3'
 }
 
+const DUST = [
+  { x: '58%', y: '46%', s: 3, dx: '10px', dy: '-64px', delay: '0s', dur: '9s' },
+  { x: '63%', y: '54%', s: 2, dx: '-8px', dy: '-48px', delay: '1.4s', dur: '11s' },
+  { x: '67%', y: '42%', s: 4, dx: '6px', dy: '-72px', delay: '2.6s', dur: '10s' },
+  { x: '72%', y: '60%', s: 2, dx: '-12px', dy: '-40px', delay: '0.8s', dur: '12s' },
+  { x: '76%', y: '50%', s: 3, dx: '8px', dy: '-56px', delay: '3.4s', dur: '9.5s' },
+  { x: '81%', y: '44%', s: 2, dx: '-6px', dy: '-50px', delay: '2s', dur: '13s' },
+  { x: '85%', y: '62%', s: 3, dx: '10px', dy: '-38px', delay: '4.2s', dur: '11s' },
+  { x: '55%', y: '64%', s: 2, dx: '12px', dy: '-44px', delay: '5.1s', dur: '10.5s' },
+  { x: '70%', y: '70%', s: 2, dx: '-9px', dy: '-36px', delay: '3.8s', dur: '12.5s' },
+  { x: '88%', y: '52%', s: 4, dx: '-14px', dy: '-60px', delay: '6s', dur: '9s' },
+  { x: '60%', y: '38%', s: 2, dx: '7px', dy: '-52px', delay: '4.6s', dur: '10s' },
+  { x: '74%', y: '34%', s: 2, dx: '-5px', dy: '-46px', delay: '1.8s', dur: '11.5s' },
+  { x: '79%', y: '74%', s: 3, dx: '11px', dy: '-34px', delay: '6.8s', dur: '9.8s' },
+  { x: '66%', y: '78%', s: 2, dx: '-10px', dy: '-30px', delay: '2.9s', dur: '12s' },
+  { x: '90%', y: '66%', s: 2, dx: '6px', dy: '-42px', delay: '5.6s', dur: '10.8s' },
+  { x: '52%', y: '30%', s: 2, dx: '-8px', dy: '-56px', delay: '7.2s', dur: '11.2s' }
+]
+
 export default function Home() {
   const [activeSection, setActiveSection] = useState('overview')
+  const heroRef = useRef(null)
 
   const metrics = useMemo(() => {
     const keywords = new Set(docs.flatMap((item) => item.keywords))
@@ -71,6 +91,29 @@ export default function Home() {
   useEffect(() => {
     document.body.classList.add('ink-body')
     return () => document.body.classList.remove('ink-body')
+  }, [])
+
+  useEffect(() => {
+    const hero = heroRef.current
+    if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+
+    let frame = 0
+    const onMove = (event) => {
+      const rect = hero.getBoundingClientRect()
+      const x = (event.clientX - rect.left) / rect.width - 0.5
+      const y = (event.clientY - rect.top) / rect.height - 0.5
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        hero.style.setProperty('--mx', x.toFixed(3))
+        hero.style.setProperty('--my', y.toFixed(3))
+      })
+    }
+
+    hero.addEventListener('pointermove', onMove)
+    return () => {
+      hero.removeEventListener('pointermove', onMove)
+      cancelAnimationFrame(frame)
+    }
   }, [])
 
   useEffect(() => {
@@ -120,11 +163,35 @@ export default function Home() {
       <InkRipple />
 
       {/* ================= 卷首 ================= */}
-      <section className={styles.hero} id="overview">
+      <section className={styles.hero} id="overview" ref={heroRef}>
         <div className={styles.heroMedia} aria-hidden="true">
           <img src={heroImg} alt="" />
         </div>
         <div className={styles.heroVeil} aria-hidden="true" />
+
+        <div className={styles.heroFx} aria-hidden="true">
+          <span className={styles.rayA} />
+          <span className={styles.rayB} />
+          <span className={styles.mistA} />
+          <span className={styles.mistB} />
+          <div className={styles.dust}>
+            {DUST.map((particle, index) => (
+              <i
+                key={index}
+                style={{
+                  left: particle.x,
+                  top: particle.y,
+                  width: particle.s,
+                  height: particle.s,
+                  animationDelay: particle.delay,
+                  animationDuration: particle.dur,
+                  '--dx': particle.dx,
+                  '--dy': particle.dy
+                }}
+              />
+            ))}
+          </div>
+        </div>
 
         <div className={styles.heroInner}>
           <div className={styles.heroText}>
