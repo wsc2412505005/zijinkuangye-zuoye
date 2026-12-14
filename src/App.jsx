@@ -13,6 +13,7 @@ const Analysis = lazy(() => import('./views/Analysis.jsx'))
 const PolicyTracker = lazy(() => import('./views/PolicyTracker.jsx'))
 const ComplianceReport = lazy(() => import('./views/ComplianceReport.jsx'))
 const About = lazy(() => import('./views/About.jsx'))
+const Preview = lazy(() => import('./views/Preview.jsx'))
 const NotFound = lazy(() => import('./views/NotFound.jsx'))
 
 const PAGE_TITLES = {
@@ -62,6 +63,7 @@ function ScrollManager({ onProgress }) {
 export default function App() {
   const location = useLocation()
   const isHomePage = location.pathname === '/'
+  const isPreviewPage = location.pathname === '/preview'
   const [isLoading, setIsLoading] = useState(true)
   const [progress, setProgress] = useState(0)
 
@@ -93,12 +95,12 @@ export default function App() {
         <span className={styles.progressBar} style={{ transform: `scaleX(${progress})` }} />
       </div>
 
-      {!isHomePage && <SubpageBgVideo />}
-      <LibraryTopNav />
+      {!isHomePage && !isPreviewPage && <SubpageBgVideo />}
+      {!isPreviewPage && <LibraryTopNav />}
 
       <main
         key={location.pathname}
-        className={[styles.pageContent, !isHomePage && styles.withHeader].filter(Boolean).join(' ')}
+        className={[styles.pageContent, !isHomePage && !isPreviewPage && styles.withHeader].filter(Boolean).join(' ')}
       >
         <Suspense fallback={null}>
           <Routes>
@@ -110,6 +112,7 @@ export default function App() {
             <Route path="/policy-tracker" element={<PolicyTracker />} />
             <Route path="/compliance-report" element={<ComplianceReport />} />
             <Route path="/about" element={<About />} />
+            <Route path="/preview" element={<Preview />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
