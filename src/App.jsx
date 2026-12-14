@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import SubpageBgVideo from './components/gonggongzujian/SubpageBgVideo.jsx'
 import LibraryTopNav from './components/gonggongzujian/LibraryTopNav.jsx'
 import AIAssistant from './components/gonggongzujian/AIAssistant.jsx'
@@ -103,6 +103,7 @@ export default function App() {
         <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
             <Route path="/library" element={<Library />} />
             <Route path="/keywords" element={<Keywords />} />
             <Route path="/analysis" element={<Analysis />} />
