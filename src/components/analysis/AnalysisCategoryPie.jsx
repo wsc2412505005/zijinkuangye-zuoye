@@ -27,7 +27,7 @@ export default function AnalysisCategoryPie({ data }) {
         trigger: 'item',
         formatter: '{b} : {c} 篇 ({d}%)',
         backgroundColor: 'rgba(12, 17, 23, 0.92)',
-        borderColor: 'rgba(217, 185, 110, 0.2)',
+        borderColor: 'rgba(201, 162, 39, 0.2)',
         borderWidth: 1,
         textStyle: {
           color: '#ece8de',
@@ -51,13 +51,13 @@ export default function AnalysisCategoryPie({ data }) {
           },
           label: {
             show: true,
-            color: 'rgba(236, 232, 222, 0.68)',
+            color: 'rgba(236, 231, 220, 0.68)',
             fontSize: 10.5,
             formatter: '{b}\n{c}篇'
           },
           labelLine: {
             lineStyle: {
-              color: 'rgba(236, 232, 222, 0.16)'
+              color: 'rgba(236, 231, 220, 0.16)'
             },
             smooth: 0.2,
             length: 10,
@@ -68,7 +68,7 @@ export default function AnalysisCategoryPie({ data }) {
       ],
       color: [
         '#e8c87e',
-        '#5fd3b0',
+        '#6f8f7c',
         '#e0a458',
         '#7aa7d9',
         '#f2dca6',

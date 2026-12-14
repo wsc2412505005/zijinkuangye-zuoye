@@ -98,7 +98,7 @@ export default function AnalysisRiskTrend({ data, onUpdateRange }) {
                 y1={20 + (i - 1) * 45}
                 x2={chartWidth - 10}
                 y2={20 + (i - 1) * 45}
-                stroke="rgba(236,232,222,0.05)"
+                stroke="rgba(236,231,220),0.05)"
               />
             ))}
             {data.map((item, i) => (
@@ -108,7 +108,7 @@ export default function AnalysisRiskTrend({ data, onUpdateRange }) {
                 y1="20"
                 x2={40 + i * 70}
                 y2="200"
-                stroke="rgba(236,232,222,0.05)"
+                stroke="rgba(236,231,220),0.05)"
               />
             ))}
           </g>

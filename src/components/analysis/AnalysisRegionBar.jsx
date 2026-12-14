@@ -2,8 +2,8 @@ import { useRef, useState } from 'react'
 import styles from './AnalysisRegionBar.module.css'
 
 const colors = [
-  'rgba(217, 185, 110, 0.9)',
-  'rgba(95, 211, 176, 0.85)',
+  'rgba(201, 162, 39, 0.9)',
+  'rgba(111, 143, 124, 0.85)',
   'rgba(224, 164, 88, 0.85)',
   'rgba(122, 167, 217, 0.85)',
   'rgba(242, 220, 166, 0.9)'
@@ -126,7 +126,7 @@ export default function AnalysisRegionBar({ data, activeFilter = '', onSelectReg
                 y1={g.y}
                 x2="290"
                 y2={g.y}
-                stroke="rgba(236,232,222,0.06)"
+                stroke="rgba(236,231,220),0.06)"
                 strokeWidth="1"
                 strokeDasharray="2,2"
               />
@@ -161,7 +161,7 @@ export default function AnalysisRegionBar({ data, activeFilter = '', onSelectReg
                   y={getBarY(item.value) + 5}
                   width="50"
                   height={Math.min(getBarHeight(item.value) - 10, 10)}
-                  fill="rgba(236,232,222,0.12)"
+                  fill="rgba(236,231,220),0.12)"
                   rx="3"
                   className={styles.barHighlight}
                   style={{ opacity: hoveredIndex === index ? 1 : 0 }}

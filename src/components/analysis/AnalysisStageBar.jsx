@@ -23,7 +23,7 @@ export default function AnalysisStageBar({ data }) {
           type: 'shadow'
         },
         backgroundColor: 'rgba(12, 17, 23, 0.92)',
-        borderColor: 'rgba(217, 185, 110, 0.2)',
+        borderColor: 'rgba(201, 162, 39, 0.2)',
         borderWidth: 1,
         textStyle: {
           color: '#ece8de',
@@ -42,16 +42,16 @@ export default function AnalysisStageBar({ data }) {
         type: 'value',
         axisLine: {
           lineStyle: {
-            color: 'rgba(236, 232, 222, 0.12)'
+            color: 'rgba(236, 231, 220, 0.12)'
           }
         },
         axisLabel: {
-          color: 'rgba(236, 232, 222, 0.5)',
+          color: 'rgba(236, 231, 220, 0.5)',
           fontSize: 11
         },
         splitLine: {
           lineStyle: {
-            color: 'rgba(236, 232, 222, 0.06)'
+            color: 'rgba(236, 231, 220, 0.06)'
           }
         }
       },
@@ -60,11 +60,11 @@ export default function AnalysisStageBar({ data }) {
         data: sortedData.map((item) => item.name),
         axisLine: {
           lineStyle: {
-            color: 'rgba(236, 232, 222, 0.12)'
+            color: 'rgba(236, 231, 220, 0.12)'
           }
         },
         axisLabel: {
-          color: 'rgba(236, 232, 222, 0.7)',
+          color: 'rgba(236, 231, 220, 0.7)',
           fontSize: 12
         }
       },
@@ -77,7 +77,7 @@ export default function AnalysisStageBar({ data }) {
           itemStyle: {
             borderRadius: [0, 6, 6, 0],
             color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-              { offset: 0, color: 'rgba(217, 185, 110, 0.45)' },
+              { offset: 0, color: 'rgba(201, 162, 39, 0.45)' },
               { offset: 1, color: '#e8c87e' }
             ])
           },
