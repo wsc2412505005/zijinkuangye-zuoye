@@ -84,7 +84,7 @@
 }
 
 .node-circle.node-hover {
-  filter: drop-shadow(0 0 12px rgba(201, 162, 39, 0.55));
+  filter: drop-shadow(0 0 12px rgba(217, 185, 110, 0.55));
   transform: scale(1.1);
 }
 
@@ -111,7 +111,7 @@
 .node-active {
   stroke: var(--color-primary);
   stroke-width: 2;
-  filter: drop-shadow(0 0 15px rgba(201, 162, 39, 0.6));
+  filter: drop-shadow(0 0 15px rgba(217, 185, 110, 0.6));
 }
 
 .link-highlight {
@@ -235,8 +235,8 @@
 .related-tag {
   padding: 3px 9px;
   border-radius: var(--radius-full);
-  border: 1px solid rgba(201, 162, 39, 0.18);
-  background: rgba(201, 162, 39, 0.08);
+  border: 1px solid rgba(217, 185, 110, 0.18);
+  background: rgba(217, 185, 110, 0.08);
   color: var(--color-primary-light);
   font-size: 10.5px;
 }

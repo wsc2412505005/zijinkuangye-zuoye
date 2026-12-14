@@ -18,18 +18,18 @@
   --surface-3: rgba(255, 255, 255, 0.075);
 
   /* ---- 主色：香槟金，降低饱和度，提升高级感 ---- */
-  --color-primary: #c8a24a;
+  --color-primary: #d9b96e;
   --color-primary-light: #f2dca6;
   --color-primary-dark: #a98a3f;
   --color-gold: #e8c87e;
   --color-gold-bright: #f6e3b4;
 
   /* ---- 辅色：青玉，用于合规/通过/数据正向状态 ---- */
-  --color-secondary: #6f8f7c;
+  --color-secondary: #5fd3b0;
   --color-secondary-light: #8fe6cb;
   --color-secondary-dark: #3aa88a;
-  --color-accent: #6f8f7c;
-  --color-accent-glow: rgba(111, 143, 124, 0.32);
+  --color-accent: #5fd3b0;
+  --color-accent-glow: rgba(95, 211, 176, 0.32);
 
   /* ---- 功能色：统一明度与饱和度，避免刺眼 ---- */
   --color-success: #4ec9a0;
@@ -44,9 +44,9 @@
   --color-text-gold: #e8cf95;
 
   /* ---- 描边：极细、低对比 ---- */
-  --color-border: rgba(201, 162, 39, 0.12);
-  --color-border-hover: rgba(201, 162, 39, 0.3);
-  --color-border-glow: rgba(111, 143, 124, 0.24);
+  --color-border: rgba(217, 185, 110, 0.12);
+  --color-border-hover: rgba(217, 185, 110, 0.3);
+  --color-border-glow: rgba(95, 211, 176, 0.24);
   --line: rgba(255, 255, 255, 0.07);
 
   /* ---- 字体 ---- */
@@ -99,7 +99,7 @@
 
   /* ---- 阴影：柔和环境光，而非黑色硬阴影 ---- */
   --shadow-deep: 0 40px 120px rgba(0, 0, 0, 0.55);
-  --shadow-glow: 0 18px 50px rgba(201, 162, 39, 0.16);
+  --shadow-glow: 0 18px 50px rgba(217, 185, 110, 0.16);
   --shadow-glow-gray: 0 18px 50px rgba(0, 0, 0, 0.3);
   --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.28);
   --shadow-lift: 0 26px 60px rgba(0, 0, 0, 0.4);
@@ -151,8 +151,8 @@ body {
 body {
   position: relative;
   background:
-    radial-gradient(1200px 600px at 12% -10%, rgba(201, 162, 39, 0.09), transparent 60%),
-    radial-gradient(900px 520px at 96% 6%, rgba(111, 143, 124, 0.06), transparent 62%),
+    radial-gradient(1200px 600px at 12% -10%, rgba(217, 185, 110, 0.09), transparent 60%),
+    radial-gradient(900px 520px at 96% 6%, rgba(95, 211, 176, 0.06), transparent 62%),
     radial-gradient(1000px 700px at 50% 110%, rgba(122, 167, 217, 0.05), transparent 65%),
     var(--color-bg);
 }
@@ -186,12 +186,12 @@ a {
 }
 
 ::selection {
-  background: rgba(201, 162, 39, 0.28);
+  background: rgba(217, 185, 110, 0.28);
   color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid rgba(201, 162, 39, 0.7);
+  outline: 2px solid rgba(217, 185, 110, 0.7);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -214,7 +214,7 @@ a {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(201, 162, 39, 0.35);
+  background: rgba(217, 185, 110, 0.35);
   background-clip: padding-box;
 }
 
@@ -408,7 +408,7 @@ a {
   content: '';
   position: absolute;
   inset: -18px;
-  background: radial-gradient(circle, rgba(201, 162, 39, 0.14) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(217, 185, 110, 0.14) 0%, transparent 70%);
   filter: blur(28px);
   opacity: 0;
   transition: opacity var(--dur-3) var(--ease-premium);
@@ -416,7 +416,7 @@ a {
 }
 
 .gray-glow::before {
-  background: radial-gradient(circle, rgba(111, 143, 124, 0.12) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(95, 211, 176, 0.12) 0%, transparent 70%);
 }
 
 .gold-glow:hover::before,
@@ -491,191 +491,4 @@ a {
     transform: none;
     transition: none;
   }
-}
-
-/* =========================================================
-   水墨主题（方案 A 首页）
-   深墨底 + 矿脉金 + 朱砂，组件变量同步
-   ========================================================= */
-:root,
-.ink {
-  --ink-bg: #080706;
-  --ink-bg-2: #0d0c0a;
-  --ink-panel: rgba(14, 12, 10, 0.82);
-  --ink-text: #ece7dc;
-  --ink-muted: rgba(236, 231, 220, 0.6);
-  --ink-dim: rgba(236, 231, 220, 0.38);
-  --ink-line: rgba(201, 162, 39, 0.16);
-  --ink-line-strong: rgba(201, 162, 39, 0.34);
-  --ink-gold: #c8a24a;
-  --ink-gold-bright: #e8c87a;
-  --ink-zhu: #a33b2e;
-  --ink-ochre: #8c6a3f;
-
-  --color-bg: var(--ink-bg);
-  --color-text: var(--ink-text);
-  --color-text-muted: var(--ink-muted);
-  --color-text-light: #f6f2e8;
-  --color-primary: var(--ink-gold);
-  --color-primary-light: var(--ink-gold-bright);
-  --color-primary-dark: #9a7830;
-  --color-secondary: #6f8f7c;
-  --line: rgba(236, 231, 220, 0.07);
-  --color-border: rgba(201, 162, 39, 0.16);
-  --color-border-hover: rgba(201, 162, 39, 0.38);
-
-  --font-serif-gf: 'STKaiti', 'KaiTi', 'Kaiti SC', 'Noto Serif SC', 'Source Han Serif SC', serif;
-
-  --radius-xs: 2px;
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 3px;
-  --radius-xl: 3px;
-  --radius-2xl: 4px;
-  --radius-full: 2px;
-
-  --shadow-deep: none;
-  --shadow-glow: none;
-  --shadow-glow-gray: none;
-  --shadow-card: none;
-  --shadow-lift: none;
-
-  --btn-radius: 2px;
-  --btn-weight: 700;
-  --btn-primary-bg: linear-gradient(135deg, #e2bb68 0%, #c8a24a 52%, #a9822f 100%);
-  --btn-primary-fg: #171207;
-  --btn-primary-shadow: none;
-  --btn-primary-shadow-hover: none;
-  --btn-outline-bg: rgba(10, 9, 7, 0.35);
-  --btn-outline-border: rgba(201, 162, 39, 0.42);
-  --btn-outline-fg: #f0e9da;
-  --btn-outline-hover-bg: rgba(201, 162, 39, 0.1);
-  --btn-ghost-fg: rgba(236, 231, 220, 0.68);
-  --btn-ghost-hover-bg: rgba(236, 231, 220, 0.06);
-
-  --card-radius: 2px;
-  --card-border: rgba(201, 162, 39, 0.14);
-  --card-bg: rgba(13, 12, 10, 0.86);
-  --card-blur: none;
-  --card-shadow: none;
-  --card-sheen: none;
-
-  --badge-radius: 2px;
-  --badge-pad: 3px 9px;
-  --badge-weight: 600;
-  --badge-gold-fg: var(--ink-gold-bright);
-  --badge-gold-bg: rgba(201, 162, 39, 0.1);
-  --badge-gold-bd: rgba(201, 162, 39, 0.34);
-  --badge-jade-fg: #8fbfa4;
-  --badge-jade-bg: rgba(111, 143, 124, 0.12);
-  --badge-jade-bd: rgba(111, 143, 124, 0.36);
-  --badge-warn-fg: #dfa970;
-  --badge-warn-bg: rgba(168, 118, 62, 0.14);
-  --badge-warn-bd: rgba(168, 118, 62, 0.4);
-  --badge-danger-fg: #d98a7f;
-  --badge-danger-bg: rgba(163, 59, 46, 0.14);
-  --badge-danger-bd: rgba(163, 59, 46, 0.42);
-  --badge-neutral-fg: var(--ink-muted);
-  --badge-neutral-bg: rgba(236, 231, 220, 0.04);
-  --badge-neutral-bd: rgba(236, 231, 220, 0.14);
-
-  color: var(--ink-text);
-  background-color: var(--ink-bg);
-}
-
-.ink h1,
-.ink h2,
-.ink h3 {
-  font-family: var(--font-serif-gf);
-  letter-spacing: 0.02em;
-}
-
-/* ---------- 水墨点击扩散 ---------- */
-[data-ink] {
-  position: relative;
-  overflow: hidden;
-}
-
-.ink-ripple {
-  position: absolute;
-  z-index: 5;
-  width: 22px;
-  height: 22px;
-  margin: -11px 0 0 -11px;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(
-    circle,
-    rgba(244, 222, 162, 0.62) 0%,
-    rgba(201, 162, 39, 0.38) 36%,
-    rgba(163, 59, 46, 0.24) 58%,
-    transparent 74%
-  );
-  mix-blend-mode: screen;
-  transform: scale(0);
-  animation: inkSpread 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes inkSpread {
-  0% {
-    transform: scale(0);
-    opacity: 0.9;
-    filter: blur(0);
-  }
-  55% {
-    opacity: 0.55;
-  }
-  100% {
-    transform: scale(13);
-    opacity: 0;
-    filter: blur(3px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ink-ripple {
-    animation: none;
-    display: none;
-  }
-}
-
-/* 甩墨飞溅 */
-.ink-drop {
-  position: absolute;
-  z-index: 6;
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle, #f7e2ae 0%, rgba(201, 162, 39, 0.8) 52%, transparent 72%);
-  opacity: 0;
-  animation: inkDrop 720ms cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
-}
-
-@keyframes inkDrop {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.5);
-    opacity: 0.95;
-  }
-  60% {
-    opacity: 0.6;
-  }
-  100% {
-    transform: translate3d(var(--dx), var(--dy), 0) scale(1.25);
-    opacity: 0;
-  }
-}
-
-body.ink-body {
-  background: #080706;
-}
-
-body.ink-body::before {
-  display: none;
-}
-
-/* 全站水墨底：统一为深墨，不依赖首页 class */
-body {
-  background-color: #080706;
 }

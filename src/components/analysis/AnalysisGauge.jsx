@@ -145,8 +145,8 @@ export default function AnalysisGauge({
           },
           pointer: {
             itemStyle: {
-              color: '#c8a24a',
-              shadowColor: 'rgba(201, 162, 39, 0.8)',
+              color: '#d9b96e',
+              shadowColor: 'rgba(217, 185, 110, 0.8)',
               shadowBlur: 10
             },
             length: '60%',
@@ -156,7 +156,7 @@ export default function AnalysisGauge({
             distance: -20,
             length: 8,
             lineStyle: {
-              color: 'rgba(201, 162, 39, 0.5)',
+              color: 'rgba(217, 185, 110, 0.5)',
               width: 2
             }
           },
@@ -164,12 +164,12 @@ export default function AnalysisGauge({
             distance: -25,
             length: 20,
             lineStyle: {
-              color: 'rgba(201, 162, 39, 0.7)',
+              color: 'rgba(217, 185, 110, 0.7)',
               width: 3
             }
           },
           axisLabel: {
-            color: 'rgba(236, 231, 220, 0.55)',
+            color: 'rgba(236, 232, 222, 0.55)',
             fontSize: 12,
             distance: 30,
             formatter: '{value}%'
@@ -179,16 +179,16 @@ export default function AnalysisGauge({
             animationDuration: 2000,
             animationEasing: 'elasticOut',
             formatter: '{value}%',
-            color: '#c8a24a',
+            color: '#d9b96e',
             fontSize: 32,
             fontWeight: '900',
             offsetCenter: [0, '75%'],
-            textShadowColor: 'rgba(201, 162, 39, 0.5)',
+            textShadowColor: 'rgba(217, 185, 110, 0.5)',
             textShadowBlur: 10
           },
           title: {
             offsetCenter: [0, '92%'],
-            color: 'rgba(236, 231, 220, 0.45)',
+            color: 'rgba(236, 232, 222, 0.45)',
             fontSize: 12
           },
           data: [

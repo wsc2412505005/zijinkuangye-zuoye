@@ -61,7 +61,7 @@
 
 .sort-select:hover {
   border-color: var(--color-border-hover);
-  background: rgba(201, 162, 39, 0.05);
+  background: rgba(217, 185, 110, 0.05);
 }
 
 .sort-icon {
@@ -100,7 +100,7 @@
 }
 
 .report-card:hover {
-  background: rgba(201, 162, 39, 0.028);
+  background: rgba(217, 185, 110, 0.028);
 }
 
 .report-body {
@@ -152,7 +152,7 @@
 
 .report-date {
   margin-left: auto;
-  color: rgba(236, 231, 220, 0.42);
+  color: rgba(236, 232, 222, 0.42);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.05em;
@@ -183,7 +183,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  color: rgba(236, 231, 220, 0.42);
+  color: rgba(236, 232, 222, 0.42);
   font-size: 11px;
 }
 
