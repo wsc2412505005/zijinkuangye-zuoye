@@ -4,7 +4,7 @@ import docs from '../data/complianceDocs.json'
 import heroImg from '../assets/guofeng/hero-ink.jpg'
 import IconGlyph from '../components/library/IconGlyph.jsx'
 import InkRipple from '../components/guofeng/InkRipple.jsx'
-import { Badge, Button } from '../components/ui/index.js'
+import { Badge } from '../components/ui/index.js'
 import styles from './Home.module.css'
 
 const REGIONS = ['海南自贸港', '全国', '全球']
@@ -196,22 +196,34 @@ export default function Home() {
         <div className={styles.heroInner}>
           <div className={styles.heroText}>
             <span className={styles.eyebrow}>三亚紫金 · 跨境矿业合规</span>
-            <h1 className={styles.title}>
-              <em>全球矿业</em>
-              <br />
-              合规智能平台
-            </h1>
+            <div className={styles.titleWrap}>
+              <h1 className={styles.title}>
+                <em>全球矿业</em>
+                <br />
+                合规智能平台
+              </h1>
+              <span className={styles.titleSeal} aria-hidden="true">
+                <b>紫</b>
+                <b>金</b>
+                <b>合</b>
+                <b>规</b>
+              </span>
+            </div>
+            <span className={styles.brushLine} aria-hidden="true" />
             <p className={styles.lede}>
               跨境矿场合规风控 · 实时情报分析。200 篇公开政策文本拆解到区域、业务阶段与风险等级，
               每条判断都保留发布机构、文号与原文链接。
             </p>
             <div className={styles.actions}>
-              <Button to="/library" size="lg" data-ink>
-                立即检索
-              </Button>
-              <Button to="/analysis" size="lg" variant="outline" data-ink>
-                查看数据看板
-              </Button>
+              <Link to="/library" className={`${styles.cta} ${styles.ctaPrimary}`} data-ink data-burst>
+                <span className={styles.bloom} aria-hidden="true" />
+                <span className={styles.ctaText}>立即检索</span>
+                <IconGlyph name="arrow-right" />
+              </Link>
+              <Link to="/analysis" className={`${styles.cta} ${styles.ctaGhost}`} data-ink data-burst>
+                <span className={styles.ctaText}>查看数据看板</span>
+                <em aria-hidden="true">DATA</em>
+              </Link>
             </div>
             <div className={styles.heroMeta}>
               数据截至 {latestDocs[0]?.publishDate ?? '—'} · 覆盖 {metrics.sources} 类来源 · {metrics.highRatio}% 中高风险

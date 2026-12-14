@@ -524,7 +524,7 @@ a {
   --color-border: rgba(201, 162, 39, 0.16);
   --color-border-hover: rgba(201, 162, 39, 0.38);
 
-  --font-serif-gf: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-serif-gf: 'STKaiti', 'KaiTi', 'Kaiti SC', 'Noto Serif SC', 'Source Han Serif SC', serif;
 
   --radius-xs: 2px;
   --radius-sm: 2px;
@@ -636,6 +636,34 @@ a {
   .ink-ripple {
     animation: none;
     display: none;
+  }
+}
+
+/* 甩墨飞溅 */
+.ink-drop {
+  position: absolute;
+  z-index: 6;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #f7e2ae 0%, rgba(201, 162, 39, 0.8) 52%, transparent 72%);
+  opacity: 0;
+  animation: inkDrop 720ms cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes inkDrop {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.5);
+    opacity: 0.95;
+  }
+  60% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(var(--dx), var(--dy), 0) scale(1.25);
+    opacity: 0;
   }
 }
 
