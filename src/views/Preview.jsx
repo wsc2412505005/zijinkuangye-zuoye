@@ -117,7 +117,7 @@ function VariantA({ metrics }) {
           <h1>
             把 {metrics.total} 篇政策
             <br />
-            读成一张风险地图
+            读成一张<em>风险地图</em>
           </h1>
           <p className={styles.aSub}>
             政策、法规与企业公告统一结构化，标注区域、业务阶段与风险等级，
@@ -168,7 +168,9 @@ function VariantA({ metrics }) {
 
       <section className={styles.aSplit}>
         <div className={styles.aBlock}>
-          <h2>分类分布</h2>
+          <h2 className={styles.aH2}>
+            <i>01</i>分类分布
+          </h2>
           {metrics.byCategory.map(([name, count]) => (
             <div key={name} className={styles.aBarRow}>
               <span>{name}</span>
@@ -180,7 +182,9 @@ function VariantA({ metrics }) {
           ))}
         </div>
         <div className={styles.aBlock}>
-          <h2>区域分布</h2>
+          <h2 className={styles.aH2}>
+            <i>02</i>区域分布
+          </h2>
           {metrics.byRegion.map(([name, count]) => (
             <div key={name} className={styles.aBarRow}>
               <span>{name}</span>
@@ -194,7 +198,9 @@ function VariantA({ metrics }) {
       </section>
 
       <section className={styles.aSection}>
-        <h2>区域 × 业务阶段</h2>
+        <h2 className={styles.aH2}>
+          <i>03</i>区域 × 业务阶段
+        </h2>
         <div className={styles.matrixScroll}>
           <div className={styles.matrix}>
             <div className={styles.matrixHead}>
@@ -219,10 +225,24 @@ function VariantA({ metrics }) {
             ))}
           </div>
         </div>
+        <div className={styles.mLegend}>
+          <span>
+            <i className={styles.mLow} />低密度
+          </span>
+          <span>
+            <i className={styles.mMid} />中密度
+          </span>
+          <span>
+            <i className={styles.mHigh} />高密度
+          </span>
+          <em>按区域与业务阶段统计文本数量</em>
+        </div>
       </section>
 
       <section className={styles.aSection}>
-        <h2>政策时间轴</h2>
+        <h2 className={styles.aH2}>
+          <i>04</i>政策时间轴
+        </h2>
         <ol className={styles.timeline}>
           {metrics.latest.slice(0, 6).map((item) => (
             <li key={item.id}>
@@ -240,7 +260,9 @@ function VariantA({ metrics }) {
       </section>
 
       <section className={styles.aSection}>
-        <h2>关键条文摘录</h2>
+        <h2 className={styles.aH2}>
+          <i>05</i>关键条文摘录
+        </h2>
         <div className={styles.quotes}>
           {metrics.latest.slice(0, 3).map((item) => (
             <article key={item.id}>

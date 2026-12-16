@@ -101,24 +101,30 @@
 }
 
 .aKicker {
-  margin: 0 0 22px;
+  margin: 0 0 18px;
   font-size: 12px;
-  letter-spacing: 0.24em;
-  color: #c8a24a;
+  letter-spacing: 0.26em;
+  color: #b9954a;
 }
 
 .aCopy h1 {
   margin: 0;
-  font-size: clamp(38px, 4.2vw, 58px);
+  font-size: clamp(40px, 4.4vw, 60px);
   font-weight: 700;
-  line-height: 1.28;
-  letter-spacing: 0.01em;
+  line-height: 1.24;
+  letter-spacing: 0;
+  color: #f2efe7;
+}
+
+.aCopy h1 em {
+  font-style: normal;
+  color: #d9b873;
 }
 
 .aSub {
-  max-width: 30em;
-  margin: 24px 0 0;
-  font-size: 15px;
+  max-width: 31em;
+  margin: 22px 0 0;
+  font-size: 15.5px;
   line-height: 1.95;
   color: #9aa3ad;
 }
@@ -165,7 +171,7 @@
   margin: 0 0 12px;
   font-size: 12px;
   letter-spacing: 0.18em;
-  color: #7f8894;
+  color: #8f98a3;
 }
 
 .aItem {
@@ -192,7 +198,7 @@
   gap: 10px;
   margin-top: 6px;
   font-size: 11.5px;
-  color: #7f8894;
+  color: #8f98a3;
 }
 
 .aItemMeta em {
@@ -216,7 +222,8 @@
 
 .aStats strong {
   display: block;
-  font-size: 34px;
+  margin-bottom: 4px;
+  font-size: 38px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: #f2efe7;
@@ -224,6 +231,7 @@
 
 .aStats span {
   font-size: 12px;
+  letter-spacing: 0.06em;
   color: #7f8894;
 }
 
@@ -240,6 +248,56 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   color: #b9c0c8;
+}
+
+/* 统一区块标题：序号 + 标题 + 细线 */
+.aH2 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1e252d;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ece9e0;
+}
+
+.aH2 i {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: #c8a24a;
+}
+
+.mLegend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: #8f98a3;
+}
+
+.mLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mLegend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+}
+
+.mLegend em {
+  margin-left: auto;
+  font-style: normal;
+  color: #6d7682;
 }
 
 .aBarRow {
@@ -829,15 +887,7 @@
 
 /* ---------- 共享：矩阵 / 时间轴 / 摘录 / 关键词 ---------- */
 .aSection {
-  margin-top: 42px;
-}
-
-.aSection h2 {
-  margin: 0 0 16px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #b9c0c8;
+  margin-top: 56px;
 }
 
 .matrixScroll {
@@ -993,7 +1043,7 @@
   border-top: 1px solid #232a33;
   font-size: 11.5px;
   line-height: 1.9;
-  color: #6d7682;
+  color: #7f8894;
 }
 
 .cCols2 {
