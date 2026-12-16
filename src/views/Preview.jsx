@@ -33,7 +33,35 @@ function useMetrics() {
     const low = docs.filter((item) => item.riskLevel === '低').length
     const latest = [...docs]
       .sort((a, b) => String(b.publishDate).localeCompare(String(a.publishDate)))
-      .slice(0, 8)
+      .slice(0, 10)
+
+    const stages = Object.entries(
+      docs.reduce((acc, item) => {
+        acc[item.businessStage] = (acc[item.businessStage] || 0) + 1
+        return acc
+      }, {})
+    )
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([name]) => name)
+
+    const regions = byRegion.map(([name]) => name)
+
+    const matrix = {}
+    docs.forEach((item) => {
+      const key = `${item.region}|${item.businessStage}`
+      matrix[key] = (matrix[key] || 0) + 1
+    })
+
+    const keywordCount = {}
+    docs.forEach((item) => {
+      ;(item.keywords || []).forEach((word) => {
+        keywordCount[word] = (keywordCount[word] || 0) + 1
+      })
+    })
+    const topKeywords = Object.entries(keywordCount)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 12)
 
     return {
       total: docs.length,
@@ -45,7 +73,11 @@ function useMetrics() {
       low,
       byCategory,
       byRegion,
-      latest
+      latest,
+      stages,
+      regionsList: regions,
+      matrix,
+      topKeywords
     }
   }, [])
 }
@@ -160,6 +192,74 @@ function VariantA({ metrics }) {
           ))}
         </div>
       </section>
+
+      <section className={styles.aSection}>
+        <h2>区域 × 业务阶段</h2>
+        <div className={styles.matrixScroll}>
+          <div className={styles.matrix}>
+            <div className={styles.matrixHead}>
+              <span />
+              {metrics.stages.map((stage) => (
+                <span key={stage}>{stage}</span>
+              ))}
+            </div>
+            {metrics.regionsList.map((region) => (
+              <div key={region} className={styles.matrixRow}>
+                <span>{region}</span>
+                {metrics.stages.map((stage) => {
+                  const count = metrics.matrix[`${region}|${stage}`] || 0
+                  const tone = count >= 8 ? 'mHigh' : count >= 4 ? 'mMid' : count > 0 ? 'mLow' : 'mNone'
+                  return (
+                    <i key={stage} className={styles[tone]}>
+                      {count || '·'}
+                    </i>
+                  )
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.aSection}>
+        <h2>政策时间轴</h2>
+        <ol className={styles.timeline}>
+          {metrics.latest.slice(0, 6).map((item) => (
+            <li key={item.id}>
+              <time>{item.publishDate}</time>
+              <div>
+                <b>{item.title}</b>
+                <p>{item.summary.slice(0, 56)}…</p>
+                <span>
+                  {item.sourceName} · {item.category}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className={styles.aSection}>
+        <h2>关键条文摘录</h2>
+        <div className={styles.quotes}>
+          {metrics.latest.slice(0, 3).map((item) => (
+            <article key={item.id}>
+              <p>“{item.excerpt.slice(0, 84)}…”</p>
+              <footer>
+                <span>
+                  {item.sourceName} · {item.publishDate}
+                </span>
+                <em className={styles[RISK_CLASS[item.riskLevel]]}>{item.riskLevel}风险</em>
+              </footer>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <footer className={styles.aFoot}>
+        数据口径：公开政策文本与官方公告，共 {metrics.total} 篇，更新至 {metrics.latest[0].publishDate}。
+        所有条目保留发布机构、文号与原文链接，可在文本库核对。
+      </footer>
     </div>
   )
 }
@@ -312,6 +412,48 @@ function VariantC({ metrics }) {
             </li>
           </ul>
           <div className={styles.cNote}>按风险等级标注，来源：公开政策文本</div>
+        </section>
+      </div>
+
+      <div className={styles.cCols2}>
+        <section className={styles.cPanel}>
+          <h2>区域 × 业务阶段</h2>
+          <div className={styles.matrixScroll}>
+            <div className={styles.matrix}>
+              <div className={styles.matrixHead}>
+                <span />
+                {metrics.stages.map((stage) => (
+                  <span key={stage}>{stage}</span>
+                ))}
+              </div>
+              {metrics.regionsList.map((region) => (
+                <div key={region} className={styles.matrixRow}>
+                  <span>{region}</span>
+                  {metrics.stages.map((stage) => {
+                    const count = metrics.matrix[`${region}|${stage}`] || 0
+                    const tone = count >= 8 ? 'mHigh' : count >= 4 ? 'mMid' : count > 0 ? 'mLow' : 'mNone'
+                    return (
+                      <i key={stage} className={styles[tone]}>
+                        {count || '·'}
+                      </i>
+                    )
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.cPanel}>
+          <h2>高频关键词</h2>
+          <div className={styles.chips}>
+            {metrics.topKeywords.map(([word, count]) => (
+              <span key={word} className={styles.chip}>
+                {word}
+                <em>{count}</em>
+              </span>
+            ))}
+          </div>
         </section>
       </div>
 
