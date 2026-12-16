@@ -275,20 +275,20 @@
 
 .heroTitle {
   margin: 0 0 clamp(18px, 1.9vw, 24px);
-  color: var(--color-text-light);
+  color: #f2efe7;
   font-size: clamp(38px, 5vw, 70px);
   /* 900 在中文黑体上过于板结，降到 800 并放松字距 */
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.22;
 }
 
 .heroDesc {
   max-width: 520px;
   margin: 0 0 clamp(26px, 2.5vw, 34px);
-  color: rgba(236, 232, 222, 0.62);
+  color: #9aa3ad;
   font-size: clamp(14px, 1.15vw, 15.5px);
-  line-height: 1.9;
+  line-height: 1.95;
   text-wrap: pretty;
 }
 
@@ -891,17 +891,17 @@
 
 .sectionHead h2 {
   margin: 14px 0 0;
-  color: var(--color-text-light);
+  color: #ece9e0;
   font-size: var(--fs-h2);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.32;
 }
 
 .sectionHead p {
   margin: 0;
-  color: var(--color-text-muted);
-  font-size: 14px;
+  color: #9aa3ad;
+  font-size: 14.5px;
   line-height: 1.9;
 }
 
