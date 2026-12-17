@@ -23,15 +23,17 @@
   transition:
     border-color var(--hover-dur) var(--ease-in-out),
     background-color var(--hover-dur) var(--ease-in-out),
-    color var(--hover-dur) var(--ease-in-out);
+    color var(--hover-dur) var(--ease-in-out),
+    transform var(--hover-dur) var(--ease-in-out);
   position: relative;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .ai-trigger-btn:hover {
     border-color: rgba(224, 196, 134, 0.52);
     background: var(--ink-card);
     color: #f0dcae;
+    transform: translateY(-2px);
   }
 }
 

@@ -75,10 +75,10 @@
     transform var(--hover-dur) var(--ease-in-out);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .statementLink:hover {
     color: var(--ink-gold-hi);
-    transform: translateX(2px);
+    transform: translateX(3px);
   }
 }
 
@@ -115,10 +115,10 @@
     transform var(--hover-dur) var(--ease-in-out);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .column a:hover {
     color: var(--ink-gold-hi);
-    transform: translateX(2px);
+    transform: translateX(3px);
   }
 }
 
@@ -171,7 +171,7 @@
   transition: color var(--hover-dur) var(--ease-in-out);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .bottomLinks a:hover,
   .bottomLinks button:hover {
     color: var(--ink-gold-hi);

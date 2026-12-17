@@ -107,7 +107,7 @@
   transition: color var(--hover-dur) var(--ease-in-out);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .aBar nav a:hover {
     color: var(--ink-title);
   }
@@ -179,6 +179,7 @@
   font-weight: 600;
   transition:
     filter var(--hover-dur) var(--ease-in-out),
+    box-shadow var(--hover-dur) var(--ease-in-out),
     transform var(--hover-dur) var(--ease-in-out);
 }
 
@@ -198,17 +199,20 @@
   color: #14100a;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .aPrimary:hover {
-    filter: brightness(1.06);
-    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow:
+      0 6px 16px rgba(0, 0, 0, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transform: translateY(-2px);
   }
 
   .aGhost:hover {
     border-color: var(--ink-line-gold);
-    background: var(--ink-card);
+    background: #1b2028;
     color: var(--ink-title);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
   }
 }
 
@@ -267,11 +271,11 @@
   color: var(--ink-sub);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .aPanelMore:hover,
   .vA a.aPanelMore:hover {
     color: var(--ink-gold-hi);
-    transform: translateX(2px);
+    transform: translateX(3px);
   }
 }
 
@@ -300,10 +304,10 @@
   display: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .aItem:hover {
-    background: rgba(255, 255, 255, 0.025);
-    transform: translateX(2px);
+    background: rgba(255, 255, 255, 0.045);
+    transform: translateX(3px);
   }
 
   .aItem:hover .aItemTitle {
@@ -499,6 +503,23 @@
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
   color: #ece9e0;
+}
+
+.aBarRow span,
+.aBarRow b {
+  transition:
+    color var(--hover-dur) var(--ease-in-out),
+    filter var(--hover-dur) var(--ease-in-out);
+}
+
+@media (hover: hover) {
+  .aBarRow:hover span {
+    color: var(--ink-title);
+  }
+
+  .aBarRow:hover b {
+    filter: brightness(1.12);
+  }
 }
 
 /* ================= B 浅色刊物 ================= */
@@ -1185,6 +1206,7 @@
   font-size: 11.5px;
   color: var(--ink-dim);
   font-variant-numeric: tabular-nums;
+  transition: color var(--hover-dur) var(--ease-in-out);
 }
 
 .timeline b {
@@ -1192,6 +1214,17 @@
   font-size: 14px;
   font-weight: 500;
   color: #ece9e0;
+  transition: color var(--hover-dur) var(--ease-in-out);
+}
+
+@media (hover: hover) {
+  .timeline li:hover b {
+    color: var(--ink-gold-hi);
+  }
+
+  .timeline li:hover time {
+    color: var(--ink-sub);
+  }
 }
 
 .timeline p {
@@ -1217,6 +1250,18 @@
   border: 1px solid var(--ink-line);
   border-radius: var(--radius-ink-lg);
   background: var(--ink-card);
+  transition:
+    border-color var(--hover-dur) var(--ease-in-out),
+    background-color var(--hover-dur) var(--ease-in-out),
+    transform var(--hover-dur) var(--ease-in-out);
+}
+
+@media (hover: hover) {
+  .quotes article:hover {
+    border-color: rgba(198, 161, 91, 0.28);
+    background: #1a1f27;
+    transform: translateY(-2px);
+  }
 }
 
 .quotes p {

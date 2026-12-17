@@ -45,7 +45,7 @@
   transition: opacity var(--hover-dur) var(--ease-in-out);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .brand:hover .brandMark {
     opacity: 0.82;
   }
@@ -93,7 +93,8 @@
   white-space: nowrap;
   transition:
     color var(--hover-dur) var(--ease-in-out),
-    background-color var(--hover-dur) var(--ease-in-out);
+    background-color var(--hover-dur) var(--ease-in-out),
+    transform var(--hover-dur) var(--ease-in-out);
 }
 
 .navLink::after {
@@ -121,14 +122,15 @@
   transform: translateY(0);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .navLink:hover {
     color: var(--ink-title);
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-1px);
   }
 
   .navLink:hover::after {
-    opacity: 0.45;
+    opacity: 1;
     transform: translateY(0);
   }
 
@@ -185,16 +187,16 @@
     color var(--hover-dur) var(--ease-in-out);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .iconBtn:hover {
     border-color: var(--ink-line-gold);
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.06);
     color: var(--ink-gold-hi);
   }
 
   .contactBtn:hover {
     border-color: var(--ink-line-gold);
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.06);
     color: var(--ink-gold-hi);
   }
 }
@@ -219,10 +221,10 @@
     background-color var(--hover-dur) var(--ease-in-out);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .burger:hover {
     border-color: var(--ink-line-gold);
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.06);
   }
 }
 
@@ -391,10 +393,10 @@
     color var(--hover-dur) var(--ease-in-out);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .chips button:hover {
     border-color: var(--ink-line-gold);
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.07);
     color: var(--ink-gold-hi);
   }
 }
