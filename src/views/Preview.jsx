@@ -151,19 +151,31 @@ export function VariantA({ metrics, showBar = true }) {
 
       <section className={styles.aStats}>
         <div>
-          <strong>{metrics.total}</strong>
+          <strong>
+            {metrics.total}
+            <em>篇</em>
+          </strong>
           <span>合规文本</span>
         </div>
         <div>
-          <strong>{metrics.keywords}</strong>
+          <strong>
+            {metrics.keywords}
+            <em>个</em>
+          </strong>
           <span>关键词</span>
         </div>
         <div>
-          <strong>{metrics.high}</strong>
+          <strong>
+            {metrics.high}
+            <em>篇</em>
+          </strong>
           <span>高风险</span>
         </div>
         <div>
-          <strong>{metrics.sources}</strong>
+          <strong>
+            {metrics.sources}
+            <em>类</em>
+          </strong>
           <span>来源类型</span>
         </div>
       </section>
@@ -204,27 +216,32 @@ export function VariantA({ metrics, showBar = true }) {
           <i>03</i>区域 × 业务阶段
         </h2>
         <div className={styles.matrixScroll}>
-          <div className={styles.matrix}>
+          <div className={`${styles.matrix} ${styles.matrixSum}`}>
             <div className={styles.matrixHead}>
-              <span />
+              <span className={styles.mAxis}>区域 / 阶段</span>
               {metrics.stages.map((stage) => (
                 <span key={stage}>{stage}</span>
               ))}
+              <span className={styles.mAxisEnd}>合计</span>
             </div>
-            {metrics.regionsList.map((region) => (
-              <div key={region} className={styles.matrixRow}>
-                <span>{region}</span>
-                {metrics.stages.map((stage) => {
-                  const count = metrics.matrix[`${region}|${stage}`] || 0
-                  const tone = count >= 8 ? 'mHigh' : count >= 4 ? 'mMid' : count > 0 ? 'mLow' : 'mNone'
-                  return (
-                    <i key={stage} className={styles[tone]}>
-                      {count || '·'}
-                    </i>
-                  )
-                })}
-              </div>
-            ))}
+            {metrics.regionsList.map((region) => {
+              const rowCounts = metrics.stages.map((stage) => metrics.matrix[`${region}|${stage}`] || 0)
+              const rowTotal = rowCounts.reduce((sum, count) => sum + count, 0)
+              return (
+                <div key={region} className={styles.matrixRow}>
+                  <span>{region}</span>
+                  {rowCounts.map((count, index) => {
+                    const tone = count >= 8 ? 'mHigh' : count >= 4 ? 'mMid' : count > 0 ? 'mLow' : 'mNone'
+                    return (
+                      <i key={metrics.stages[index]} className={styles[tone]}>
+                        {count || '·'}
+                      </i>
+                    )
+                  })}
+                  <i className={styles.mSum}>{rowTotal}</i>
+                </div>
+              )
+            })}
           </div>
         </div>
         <div className={styles.mLegend}>

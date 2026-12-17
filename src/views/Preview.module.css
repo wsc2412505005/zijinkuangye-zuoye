@@ -101,45 +101,45 @@
 
 .aHero {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-  gap: 56px;
-  padding: 76px 0 58px;
+  grid-template-columns: minmax(0, 1.22fr) minmax(300px, 0.78fr);
+  gap: 64px;
+  padding: 84px 0 64px;
   border-bottom: 1px solid #232a33;
 }
 
 .aKicker {
-  margin: 0 0 18px;
-  font-size: 12px;
-  letter-spacing: 0.26em;
+  margin: 0 0 20px;
+  font-size: 11.5px;
+  letter-spacing: 0.3em;
   color: #b9954a;
 }
 
 .aCopy h1 {
   margin: 0;
-  font-size: clamp(40px, 4.4vw, 60px);
+  font-size: clamp(44px, 4.9vw, 68px);
   font-weight: 700;
-  line-height: 1.24;
-  letter-spacing: 0;
-  color: #f2efe7;
+  line-height: 1.16;
+  letter-spacing: -0.005em;
+  color: #f6f3ea;
 }
 
 .aCopy h1 em {
   font-style: normal;
-  color: #d9b873;
+  color: #ddbd7c;
 }
 
 .aSub {
-  max-width: 31em;
-  margin: 22px 0 0;
-  font-size: 15.5px;
-  line-height: 1.95;
-  color: #9aa3ad;
+  max-width: 30em;
+  margin: 24px 0 0;
+  font-size: 17px;
+  line-height: 1.85;
+  color: #b3bcc6;
 }
 
 .aBtns {
   display: flex;
   gap: 12px;
-  margin-top: 32px;
+  margin-top: 36px;
 }
 
 .aPrimary,
@@ -219,27 +219,42 @@
 }
 
 .aStats div {
-  padding: 26px 0;
-  border-right: 1px solid #232a33;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 30px 26px 28px;
+  border-left: 1px solid #232a33;
 }
 
-.aStats div:last-child {
-  border-right: none;
+.aStats div:first-child {
+  padding-left: 0;
+  border-left: none;
 }
 
 .aStats strong {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 38px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: clamp(34px, 3vw, 44px);
   font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
-  color: #f2efe7;
+  color: #f6f3ea;
+}
+
+.aStats strong em {
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #8f98a3;
 }
 
 .aStats span {
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: #7f8894;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: #8f98a3;
 }
 
 .aSplit {
@@ -909,23 +924,46 @@
 .matrixHead,
 .matrixRow {
   display: grid;
-  grid-template-columns: 116px repeat(6, minmax(0, 1fr));
+  grid-template-columns: 132px repeat(6, minmax(0, 1fr));
+}
+
+/* A 方案：矩阵额外带一列「合计」 */
+.matrixSum {
+  min-width: 680px;
+}
+
+.matrixSum .matrixHead,
+.matrixSum .matrixRow {
+  grid-template-columns: 132px repeat(6, minmax(0, 1fr)) 68px;
 }
 
 .matrixHead span {
-  padding: 10px;
+  padding: 11px 8px;
   font-size: 10.5px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   color: #7f8894;
+  text-align: center;
   border-bottom: 1px solid #232a33;
   white-space: nowrap;
+}
+
+.matrixHead .mAxis {
+  text-align: left;
+  padding-left: 14px;
+  letter-spacing: 0.16em;
+  color: #5f6874;
+}
+
+.matrixHead .mAxisEnd {
+  color: #b9954a;
+  border-left: 1px solid #232a33;
 }
 
 .matrixRow span {
   display: flex;
   align-items: center;
-  padding: 0 12px;
-  font-size: 12.5px;
+  padding: 0 14px;
+  font-size: 13px;
   color: #c3cad2;
   border-top: 1px solid #1c222a;
 }
@@ -933,13 +971,24 @@
 .matrixRow i {
   display: grid;
   place-items: center;
-  height: 44px;
+  height: 42px;
   font-style: normal;
-  font-size: 12px;
+  font-size: 12.5px;
   font-variant-numeric: tabular-nums;
   color: #d5dae0;
   border-top: 1px solid #1c222a;
   border-left: 1px solid #1c222a;
+}
+
+.matrixRow:hover span {
+  color: #f6f3ea;
+}
+
+.mSum {
+  font-weight: 600;
+  color: #ece9e0 !important;
+  background: #12171e;
+  border-left: 1px solid #232a33 !important;
 }
 
 .mHigh {
@@ -1152,8 +1201,26 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .aStats div:nth-child(2) {
-    border-right: none;
+  .aStats div {
+    padding: 22px 0 20px 18px;
+  }
+
+  .aStats div:nth-child(odd) {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .aStats div:nth-child(n + 3) {
+    border-top: 1px solid #232a33;
+  }
+
+  .aCopy h1 {
+    font-size: 38px;
+    line-height: 1.2;
+  }
+
+  .aSub {
+    font-size: 15.5px;
   }
 
   .aBar nav,
