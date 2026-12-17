@@ -48,10 +48,10 @@
 
 .statement h2 {
   margin: 4px 0 0;
-  color: var(--color-text-light);
+  color: var(--ink-title);
   font-size: clamp(26px, 3vw, 38px);
-  font-weight: 900;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: 0;
   line-height: 1.3;
 }
 

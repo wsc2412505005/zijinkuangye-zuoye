@@ -9,6 +9,12 @@ const RISK_CLASS = {
   低: 'riskLow'
 }
 
+const RISK_BADGE = {
+  高: 'aRiskHigh',
+  中: 'aRiskMid',
+  低: 'aRiskLow'
+}
+
 export function useMetrics() {
   return useMemo(() => {
     const keywordSet = new Set(docs.flatMap((item) => item.keywords || []))
@@ -136,13 +142,25 @@ export function VariantA({ metrics, showBar = true }) {
         </div>
 
         <aside className={styles.aPanel}>
-          <p className={styles.aPanelTitle}>最新入库</p>
+          <div className={styles.aPanelHead}>
+            <div>
+              <p className={styles.aPanelTitle}>最新入库</p>
+              <span className={styles.aPanelTag}>LATEST</span>
+            </div>
+            <Link to="/library" className={styles.aPanelMore}>
+              查看全部 →
+            </Link>
+          </div>
           {metrics.latest.slice(0, 4).map((item) => (
             <Link key={item.id} to={`/library?doc=${item.id}`} className={styles.aItem}>
               <span className={styles.aItemTitle}>{item.title}</span>
               <span className={styles.aItemMeta}>
-                {item.sourceName} · {item.publishDate}
-                <em className={styles[RISK_CLASS[item.riskLevel]]}>{item.riskLevel}风险</em>
+                <span>
+                  {item.sourceName} · {item.publishDate}
+                </span>
+                <em className={[styles.aRiskBadge, styles[RISK_BADGE[item.riskLevel]]].join(' ')}>
+                  {item.riskLevel}风险
+                </em>
               </span>
             </Link>
           ))}

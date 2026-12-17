@@ -9,7 +9,7 @@
 
 :root {
   /* ---- 基础色：黑曜石蓝黑，低反射、低疲劳 ---- */
-  --color-bg: #0a0e12;
+  --color-bg: #0b0c0e;
   --color-bg-soft: #0e141a;
   --color-bg-card: rgba(16, 23, 30, 0.76);
   --color-surface: rgba(12, 17, 23, 0.86);
@@ -117,6 +117,25 @@
   /* ---- 兼容变量 ---- */
   --vh: 1vh;
   --scroll-progress: 0;
+
+  /* ---- 情报平台 Token：首页与公共组件统一使用 ---- */
+  --ink-bg: #0b0c0e;
+  --ink-panel: #111419;
+  --ink-card: #151920;
+  --ink-title: #f2efe9;
+  --ink-sub: #9a9fa8;
+  --ink-dim: #6f7680;
+  --ink-gold: #c6a15b;
+  --ink-gold-hi: #e0c486;
+  --ink-copper: #8a6b34;
+  --ink-line: rgba(255, 255, 255, 0.08);
+  --ink-line-soft: rgba(255, 255, 255, 0.06);
+  --ink-line-gold: rgba(198, 161, 91, 0.28);
+  --risk-high: #d66a5a;
+  --risk-mid: #d4a24c;
+  --risk-low: #8aa89a;
+  --radius-ink: 4px;
+  --radius-ink-lg: 6px;
 
   color: var(--color-text);
   background: var(--color-bg);

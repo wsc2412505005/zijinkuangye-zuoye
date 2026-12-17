@@ -420,15 +420,13 @@ export default function AIAssistant() {
         aria-label="AI助手"
       >
         <span className={styles.aiIcon}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d={robotPath} />
-            <circle cx="8" cy="14" r="1.5" fill="currentColor" />
-            <circle cx="16" cy="14" r="1.5" fill="currentColor" />
-            <path d="M9 18c.83.67 1.83 1 3 1s2.17-.33 3-1" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7z" />
+            <circle cx="12" cy="12" r="2.2" />
           </svg>
         </span>
         <span className={styles.aiLabel}>AI助手</span>
-        {unreadCount > 0 && <span className={styles.unreadBadge}>{unreadCount}</span>}
+        {unreadCount > 0 && <span className={styles.unreadBadge} aria-hidden="true" />}
       </button>
 
       {/* AI助手面板 */}

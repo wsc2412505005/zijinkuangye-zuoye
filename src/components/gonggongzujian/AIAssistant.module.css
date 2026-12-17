@@ -1,42 +1,45 @@
 ﻿.ai-assistant-wrapper {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: 18px;
+  right: 18px;
   z-index: 1000;
 }
 
 /* 触发按钮 */
 .ai-trigger-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 20px;
-  border: none;
-  border-radius: var(--radius-full);
-  background: linear-gradient(135deg, rgba(217, 185, 110, 0.9), rgba(169, 138, 63, 0.9));
-  color: var(--color-bg);
-  font-size: 14px;
-  font-weight: 700;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--ink-line-gold);
+  border-radius: var(--radius-ink);
+  background: var(--ink-panel);
+  color: var(--ink-gold-hi);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   cursor: pointer;
-  transition: all 0.3s var(--ease-premium);
-  box-shadow: 0 4px 20px rgba(217, 185, 110, 0.4);
+  transition:
+    border-color var(--dur-1) var(--ease-smooth),
+    color var(--dur-1) var(--ease-smooth);
   position: relative;
 }
 
 .ai-trigger-btn:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 8px 30px rgba(217, 185, 110, 0.5);
+  border-color: rgba(224, 196, 134, 0.52);
+  color: #f0dcae;
 }
 
 .ai-trigger-btn.active {
-  background: linear-gradient(135deg, rgba(10, 14, 18, 0.95), rgba(16, 23, 30, 0.95));
-  color: var(--color-primary);
-  border: 1px solid rgba(217, 185, 110, 0.3);
+  background: var(--ink-card);
+  color: var(--ink-gold-hi);
+  border-color: rgba(224, 196, 134, 0.52);
 }
 
 .ai-icon {
-  width: 20px;
-  height: 20px;
+  width: 15px;
+  height: 15px;
 }
 
 .ai-icon svg {
@@ -46,38 +49,26 @@
 
 .unread-badge {
   position: absolute;
-  top: -4px;
-  right: -4px;
-  width: 20px;
-  height: 20px;
+  top: -3px;
+  right: -3px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #ef4444;
-  color: white;
-  font-size: 11px;
-  font-weight: 900;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: badge-pulse 2s ease-in-out infinite;
-}
-
-@keyframes badge-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
+  background: #a8483c;
+  border: 1px solid var(--ink-bg);
 }
 
 /* AI面板 */
 .ai-panel {
   position: absolute;
-  bottom: 60px;
+  bottom: 48px;
   right: 0;
   width: 380px;
   max-height: 520px;
-  border-radius: var(--radius-xl);
-  background: rgba(10, 14, 18, 0.98);
-  border: 1px solid rgba(217, 185, 110, 0.2);
-  backdrop-filter: blur(20px);
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+  border-radius: var(--radius-ink-lg);
+  background: var(--ink-panel);
+  border: 1px solid rgba(198, 161, 91, 0.2);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.44);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -88,9 +79,9 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px;
-  background: rgba(217, 185, 110, 0.08);
-  border-bottom: 1px solid rgba(217, 185, 110, 0.1);
+  padding: 14px 16px;
+  background: rgba(198, 161, 91, 0.05);
+  border-bottom: 1px solid var(--ink-line);
 }
 
 .ai-avatar {
@@ -425,22 +416,23 @@
 /* 响应式 */
 @media (max-width: 480px) {
   .ai-assistant-wrapper {
-    bottom: 16px;
-    right: 16px;
+    bottom: 12px;
+    right: 12px;
   }
 
   .ai-panel {
-    width: calc(100vw - 32px);
+    width: calc(100vw - 24px);
     max-width: 380px;
     right: 0;
   }
 
-  .ai-label {
-    display: none;
+  .ai-trigger-btn {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
   }
 
-  .ai-trigger-btn {
-    padding: 12px;
-    border-radius: 50%;
+  .ai-label {
+    display: none;
   }
 }
