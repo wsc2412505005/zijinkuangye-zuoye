@@ -9,7 +9,7 @@ const RISK_CLASS = {
   低: 'riskLow'
 }
 
-function useMetrics() {
+export function useMetrics() {
   return useMemo(() => {
     const keywordSet = new Set(docs.flatMap((item) => item.keywords || []))
     const sourceSet = new Set(docs.map((item) => item.sourceType))
@@ -99,17 +99,19 @@ function Switcher({ current }) {
   )
 }
 
-function VariantA({ metrics }) {
+export function VariantA({ metrics, showBar = true }) {
   return (
-    <div className={styles.vA}>
-      <header className={styles.aBar}>
-        <strong>三亚紫金矿业</strong>
-        <nav>
-          <Link to="/library">文本库</Link>
-          <Link to="/analysis">数据可视化</Link>
-          <Link to="/policy-tracker">政策追踪</Link>
-        </nav>
-      </header>
+    <div className={showBar ? styles.vA : `${styles.vA} ${styles.vAOffset}`}>
+      {showBar && (
+        <header className={styles.aBar}>
+          <strong>三亚紫金矿业</strong>
+          <nav>
+            <Link to="/library">文本库</Link>
+            <Link to="/analysis">数据可视化</Link>
+            <Link to="/policy-tracker">政策追踪</Link>
+          </nav>
+        </header>
+      )}
 
       <section className={styles.aHero}>
         <div className={styles.aCopy}>

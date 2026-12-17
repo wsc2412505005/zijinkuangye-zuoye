@@ -63,10 +63,17 @@
 
 /* ================= A 精修深色 ================= */
 .vA {
+  max-width: 1600px;
+  margin: 0 auto;
   padding: 0 6vw 90px;
   background: #0b0e12;
   color: #e8e5dc;
   font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* 作为正式首页时不再渲染 aBar，用固定导航的高度留出安全间距 */
+.vAOffset {
+  padding-top: 10px;
 }
 
 .aBar {

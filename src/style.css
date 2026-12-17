@@ -39,7 +39,7 @@
 
   /* ---- 文本：暖白，长时间阅读更舒适 ---- */
   --color-text: #ece8de;
-  --color-text-muted: rgba(226, 230, 236, 0.58);
+  --color-text-muted: #9aa3ad;
   --color-text-light: #ffffff;
   --color-text-gold: #e8cf95;
 
@@ -47,7 +47,7 @@
   --color-border: rgba(217, 185, 110, 0.12);
   --color-border-hover: rgba(217, 185, 110, 0.3);
   --color-border-glow: rgba(95, 211, 176, 0.24);
-  --line: rgba(255, 255, 255, 0.07);
+  --line: #232a33;
 
   /* ---- 字体 ---- */
   --font-primary: 'Inter', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;

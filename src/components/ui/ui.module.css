@@ -284,10 +284,10 @@
 
 .sectionTitle {
   margin: 0;
-  color: var(--color-text-light);
+  color: #ece9e0;
   font-size: var(--fs-h2);
-  font-weight: 900;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: 0;
   line-height: 1.22;
 }
 
@@ -328,11 +328,11 @@
 
 .pageHeroTitle {
   margin: 0;
-  color: var(--color-text-light);
+  color: #ece9e0;
   font-size: var(--fs-h1);
-  font-weight: 900;
-  letter-spacing: -0.025em;
-  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
 }
 
 .pageHeroDesc {
