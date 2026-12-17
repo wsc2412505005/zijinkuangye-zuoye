@@ -103,8 +103,14 @@
   font-size: 12.5px;
 }
 
-.aBar nav a:hover {
-  color: var(--ink-title);
+.aBar nav a {
+  transition: color var(--hover-dur) var(--ease-in-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aBar nav a:hover {
+    color: var(--ink-title);
+  }
 }
 
 .aHero {
@@ -171,23 +177,44 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
   color: #14100a;
   font-weight: 600;
-  transition: filter var(--dur-1) ease;
-}
-
-.aPrimary:hover {
-  filter: brightness(1.05);
+  transition:
+    filter var(--hover-dur) var(--ease-in-out),
+    transform var(--hover-dur) var(--ease-in-out);
 }
 
 .aGhost {
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: var(--ink-panel);
   color: #ece9e0;
-  transition: border-color var(--dur-1) var(--ease-smooth);
+  transition:
+    border-color var(--hover-dur) var(--ease-in-out),
+    background-color var(--hover-dur) var(--ease-in-out),
+    color var(--hover-dur) var(--ease-in-out),
+    transform var(--hover-dur) var(--ease-in-out);
 }
 
-.aGhost:hover {
-  border-color: var(--ink-line-gold);
-  color: var(--ink-title);
+/* 覆盖 .vA a 的 color: inherit（选择器权重更高），保证主按钮深色文字 */
+.vA a.aPrimary {
+  color: #14100a;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aPrimary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+
+  .aGhost:hover {
+    border-color: var(--ink-line-gold);
+    background: var(--ink-card);
+    color: var(--ink-title);
+    transform: translateY(-1px);
+  }
+}
+
+.aPrimary:active,
+.aGhost:active {
+  transform: translateY(0);
 }
 
 .aPanel {
@@ -225,29 +252,63 @@
 }
 
 .aPanelMore {
+  display: inline-flex;
+  align-items: center;
   padding-top: 1px;
   font-size: 11.5px;
   color: var(--ink-sub);
   white-space: nowrap;
-  transition: color var(--dur-1) ease;
+  transition:
+    color var(--hover-dur) var(--ease-in-out),
+    transform var(--hover-dur) var(--ease-in-out);
 }
 
-.aPanelMore:hover {
-  color: var(--ink-gold-hi);
+.vA a.aPanelMore {
+  color: var(--ink-sub);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aPanelMore:hover,
+  .vA a.aPanelMore:hover {
+    color: var(--ink-gold-hi);
+    transform: translateX(2px);
+  }
 }
 
 .aItem {
+  position: relative;
   display: block;
-  padding: 13px 0;
-  border-top: 1px solid var(--ink-line-soft);
+  margin: 0 -10px;
+  padding: 13px 10px;
+  border-radius: var(--radius-ink);
+  transition:
+    background-color var(--hover-dur) var(--ease-in-out),
+    transform var(--hover-dur) var(--ease-in-out);
 }
 
-.aItem:first-of-type {
-  border-top: none;
+.aItem::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+  background: var(--ink-line-soft);
 }
 
-.aItem:hover .aItemTitle {
-  color: var(--ink-gold-hi);
+.aItem:first-of-type::before {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aItem:hover {
+    background: rgba(255, 255, 255, 0.025);
+    transform: translateX(2px);
+  }
+
+  .aItem:hover .aItemTitle {
+    color: var(--ink-gold-hi);
+  }
 }
 
 .aItemTitle {
@@ -256,7 +317,7 @@
   font-weight: 500;
   line-height: 1.55;
   color: #ece9e0;
-  transition: color var(--dur-1) ease;
+  transition: color var(--hover-dur) var(--ease-in-out);
 }
 
 .aItemMeta {

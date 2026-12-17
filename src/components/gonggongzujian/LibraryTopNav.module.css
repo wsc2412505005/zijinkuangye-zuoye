@@ -42,11 +42,13 @@
   width: 34px;
   height: 34px;
   flex: 0 0 auto;
-  transition: transform var(--dur-3) var(--ease-premium);
+  transition: opacity var(--hover-dur) var(--ease-in-out);
 }
 
-.brand:hover .brandMark {
-  transform: none;
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover .brandMark {
+    opacity: 0.82;
+  }
 }
 
 .brandText {
@@ -90,8 +92,8 @@
   letter-spacing: 0.01em;
   white-space: nowrap;
   transition:
-    color var(--dur-1) var(--ease-smooth),
-    background-color var(--dur-1) var(--ease-smooth);
+    color var(--hover-dur) var(--ease-in-out),
+    background-color var(--hover-dur) var(--ease-in-out);
 }
 
 .navLink::after {
@@ -105,13 +107,8 @@
   opacity: 0;
   transform: translateY(3px);
   transition:
-    opacity var(--dur-1) var(--ease-smooth),
-    transform var(--dur-1) var(--ease-smooth);
-}
-
-.navLink:hover {
-  color: var(--ink-title);
-  background: rgba(255, 255, 255, 0.03);
+    opacity var(--hover-dur) var(--ease-in-out),
+    transform var(--hover-dur) var(--ease-in-out);
 }
 
 .navLinkActive {
@@ -122,6 +119,22 @@
 .navLinkActive::after {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navLink:hover {
+    color: var(--ink-title);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .navLink:hover::after {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+
+  .navLinkActive:hover::after {
+    opacity: 1;
+  }
 }
 
 /* ---------- Actions ---------- */
@@ -144,15 +157,15 @@
   font-size: 15px;
   cursor: pointer;
   transition:
-    border-color var(--dur-1) var(--ease-smooth),
-    color var(--dur-1) var(--ease-smooth);
+    border-color var(--hover-dur) var(--ease-in-out),
+    background-color var(--hover-dur) var(--ease-in-out),
+    color var(--hover-dur) var(--ease-in-out);
 }
 
-.iconBtn:hover,
 .iconBtnActive {
   border-color: var(--ink-line-gold);
   color: var(--ink-gold-hi);
-  background: transparent;
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .contactBtn {
@@ -167,13 +180,23 @@
   font-size: 12.5px;
   font-weight: 500;
   transition:
-    border-color var(--dur-1) var(--ease-smooth),
-    color var(--dur-1) var(--ease-smooth);
+    border-color var(--hover-dur) var(--ease-in-out),
+    background-color var(--hover-dur) var(--ease-in-out),
+    color var(--hover-dur) var(--ease-in-out);
 }
 
-.contactBtn:hover {
-  border-color: var(--ink-line-gold);
-  color: var(--ink-gold-hi);
+@media (hover: hover) and (pointer: fine) {
+  .iconBtn:hover {
+    border-color: var(--ink-line-gold);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-gold-hi);
+  }
+
+  .contactBtn:hover {
+    border-color: var(--ink-line-gold);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-gold-hi);
+  }
 }
 
 .contactDot {
@@ -191,6 +214,16 @@
   cursor: pointer;
   flex-direction: column;
   justify-content: space-between;
+  transition:
+    border-color var(--hover-dur) var(--ease-in-out),
+    background-color var(--hover-dur) var(--ease-in-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .burger:hover {
+    border-color: var(--ink-line-gold);
+    background: rgba(255, 255, 255, 0.04);
+  }
 }
 
 .burger span {
@@ -199,7 +232,9 @@
   height: 1.5px;
   border-radius: 2px;
   background: var(--color-text);
-  transition: transform var(--dur-3) var(--ease-premium), opacity var(--dur-2) linear;
+  transition:
+    transform var(--hover-dur) var(--ease-in-out),
+    opacity var(--hover-dur) var(--ease-in-out);
 }
 
 .burgerOpen span:nth-child(1) {
@@ -247,7 +282,7 @@
   border: 1px solid var(--ink-line);
   border-radius: var(--radius-ink);
   background: var(--ink-card);
-  transition: border-color var(--dur-1) var(--ease-smooth);
+  transition: border-color var(--hover-dur) var(--ease-in-out);
 }
 
 .searchForm:focus-within {
@@ -286,11 +321,13 @@
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: filter var(--dur-1) ease;
+  transition: filter var(--hover-dur) var(--ease-in-out);
 }
 
-.searchSubmit:hover {
-  filter: brightness(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .searchSubmit:hover {
+    filter: brightness(1.05);
+  }
 }
 
 .searchMeta {
@@ -322,11 +359,13 @@
   color: var(--color-text-muted);
   font-size: 11px;
   cursor: pointer;
-  transition: color var(--dur-2) ease;
+  transition: color var(--hover-dur) var(--ease-in-out);
 }
 
-.searchGroupHead button:hover {
-  color: var(--color-primary);
+@media (hover: hover) and (pointer: fine) {
+  .searchGroupHead button:hover {
+    color: var(--ink-gold);
+  }
 }
 
 .chips {
@@ -347,14 +386,17 @@
   font-size: 12px;
   cursor: pointer;
   transition:
-    border-color var(--dur-1) var(--ease-smooth),
-    color var(--dur-1) var(--ease-smooth);
+    border-color var(--hover-dur) var(--ease-in-out),
+    background-color var(--hover-dur) var(--ease-in-out),
+    color var(--hover-dur) var(--ease-in-out);
 }
 
-.chips button:hover {
-  border-color: var(--ink-line-gold);
-  color: var(--ink-gold-hi);
-  background: transparent;
+@media (hover: hover) and (pointer: fine) {
+  .chips button:hover {
+    border-color: var(--ink-line-gold);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-gold-hi);
+  }
 }
 
 .chips svg {
@@ -410,9 +452,9 @@
   opacity: 0;
   transform: translateY(10px);
   transition:
-    opacity var(--dur-2) var(--ease-smooth),
-    transform var(--dur-2) var(--ease-smooth),
-    color var(--dur-1) ease;
+    opacity var(--hover-dur) var(--ease-in-out),
+    transform var(--hover-dur) var(--ease-in-out),
+    color var(--hover-dur) var(--ease-in-out);
 }
 
 .drawerOpen .drawerLink {

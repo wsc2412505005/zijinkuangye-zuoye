@@ -21,14 +21,18 @@
   letter-spacing: 0.04em;
   cursor: pointer;
   transition:
-    border-color var(--dur-1) var(--ease-smooth),
-    color var(--dur-1) var(--ease-smooth);
+    border-color var(--hover-dur) var(--ease-in-out),
+    background-color var(--hover-dur) var(--ease-in-out),
+    color var(--hover-dur) var(--ease-in-out);
   position: relative;
 }
 
-.ai-trigger-btn:hover {
-  border-color: rgba(224, 196, 134, 0.52);
-  color: #f0dcae;
+@media (hover: hover) and (pointer: fine) {
+  .ai-trigger-btn:hover {
+    border-color: rgba(224, 196, 134, 0.52);
+    background: var(--ink-card);
+    color: #f0dcae;
+  }
 }
 
 .ai-trigger-btn.active {

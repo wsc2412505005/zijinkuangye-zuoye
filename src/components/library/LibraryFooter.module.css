@@ -70,12 +70,16 @@
   color: var(--color-primary);
   font-size: 13px;
   font-weight: 800;
-  transition: gap var(--dur-2) var(--ease-premium), color var(--dur-2) ease;
+  transition:
+    color var(--hover-dur) var(--ease-in-out),
+    transform var(--hover-dur) var(--ease-in-out);
 }
 
-.statementLink:hover {
-  gap: 12px;
-  color: var(--color-primary-light);
+@media (hover: hover) and (pointer: fine) {
+  .statementLink:hover {
+    color: var(--ink-gold-hi);
+    transform: translateX(2px);
+  }
 }
 
 .columns {
@@ -106,11 +110,16 @@
 .column a {
   color: rgba(236, 232, 222, 0.68);
   font-size: 13px;
-  transition: color var(--dur-2) ease;
+  transition:
+    color var(--hover-dur) var(--ease-in-out),
+    transform var(--hover-dur) var(--ease-in-out);
 }
 
-.column a:hover {
-  color: var(--color-primary-light);
+@media (hover: hover) and (pointer: fine) {
+  .column a:hover {
+    color: var(--ink-gold-hi);
+    transform: translateX(2px);
+  }
 }
 
 .contactItem {
@@ -159,12 +168,14 @@
   color: rgba(236, 232, 222, 0.42);
   font-size: 11.5px;
   cursor: pointer;
-  transition: color var(--dur-2) ease;
+  transition: color var(--hover-dur) var(--ease-in-out);
 }
 
-.bottomLinks a:hover,
-.bottomLinks button:hover {
-  color: var(--color-primary-light);
+@media (hover: hover) and (pointer: fine) {
+  .bottomLinks a:hover,
+  .bottomLinks button:hover {
+    color: var(--ink-gold-hi);
+  }
 }
 
 @media (max-width: 980px) {

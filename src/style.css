@@ -137,6 +137,10 @@
   --radius-ink: 4px;
   --radius-ink-lg: 6px;
 
+  /* ---- 交互：统一 hover 节奏 ---- */
+  --hover-dur: 220ms;
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
   color: var(--color-text);
   background: var(--color-bg);
   font-family: var(--font-primary);
