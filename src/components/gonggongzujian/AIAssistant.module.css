@@ -422,7 +422,8 @@
 /* 响应式 */
 @media (max-width: 480px) {
   .ai-assistant-wrapper {
-    bottom: 12px;
+    /* 抬高，避开 Netlify 右下角 “Powered by Netlify” 徽标 */
+    bottom: 56px;
     right: 12px;
   }
 
